@@ -105,7 +105,7 @@ await pg.route('http://site.test/**', r => { const path = new URL(r.request().ur
 for (const p of PROJECTS) {
   current = card(p);
   await pg.goto('http://site.test/__card', { waitUntil: 'networkidle' }); await pg.evaluate(() => document.fonts.ready);
-  await pg.evaluate(() => document.querySelectorAll('svg.viz').forEach(s => { s.pauseAnimations(); s.setCurrentTime(1.2); }));
+  await pg.evaluate(() => document.querySelectorAll('svg.viz').forEach(s => { s.pauseAnimations(); s.setCurrentTime(2.2); }));
   await pg.screenshot({ path: join(ROOT, 'work', p.id, 'og.png') });
 }
 await b.close();

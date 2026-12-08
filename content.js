@@ -53,17 +53,6 @@ const PROJECTS = [
     ],
     flow: ["LiDAR points", "Occupancy grid (C++)", "Detection + segmentation (Yolact++)", "Neural Path Planner", "Waypoints"],
     stack: ["C++", "ROS", "LiDAR", "Yolact++", "SLAM"] },
-  { id: "uav", lead: "Built", caps: ["perf"], domain: "Drones", type: "uav", org: "Blackstraw.ai", year: "2019–21",
-    title: "Drone detection on small devices",
-    hook: "Finds and follows drones in real time, on a small edge computer.",
-    metric: "Live", metricLabel: "real-time speed on Nvidia Jetson Nano and Xavier",
-    summary: "Detection and tracking pipelines for UAVs (unmanned aerial vehicles, or drones). They run in real time on Nvidia Jetson Nano and Xavier edge devices.",
-    bullets: [
-      "Quantised the models to half precision (FP16), so they run faster on small GPUs.",
-      "Used C++ and CUDA threading to reach real-time speed."
-    ],
-    flow: ["Camera", "Detector (FP16)", "Tracker", "C++/CUDA threads", "Jetson Nano / Xavier"],
-    stack: ["Jetson", "CUDA", "C++", "FP16"] },
   { id: "sim", lead: "Led AI", caps: ["perception", "research"], domain: "Defence simulation", type: "splat", org: "Hadean", year: "2024–25",
     title: "AI for training simulations",
     hook: "Rebuilds 3D scenes from drone footage and plans training scenarios with language models.",
@@ -130,7 +119,7 @@ const PILLARS = [
     line: "Makes AI models run in real time, on big servers and on small devices.",
     metric: "5×", metricLabel: "Robot truck: LiDAR obstacle maps went from 4 to 20 updates per second",
     proof: [["nav", "Obstacle mapping 5× faster (4 → 20 fps)"], ["rt", "Five models on twelve 4K streams, live"], ["hrms", "2× throughput and 80% lower server cost"],
-      ["track", "Duplicate re-identification work cut from 4× to 1×"], ["uav", "Drone tracking in real time on Jetson devices"]] },
+      ["track", "Duplicate re-identification work cut from 4× to 1×"]], },
   { id: "research", n: "03", title: "Research to product", short: "Research",
     line: "Reads the paper, builds the model, and puts it in front of users.",
     metric: "2×", metricLabel: "Tracker built from a research paper: double the old tracking scores, shipped in 16 pull requests",
@@ -181,8 +170,8 @@ const ROLES = [
   { org: "Deep Learning Analytics", title: "Machine Learning Engineer", when: "Aug 2021 – Sep 2022", where: "Remote (Canada)",
     line: "Live analytics on twelve 4K video streams, 3D pose and live 3D graphics.", tags: ["Real time", "GPUs", "3D pose"], proj: ["rt"] },
   { org: "Blackstraw.ai", title: "Data Scientist / ML Engineer", when: "Sep 2019 – Aug 2021", where: "Mumbai",
-    line: "Self-driving, drones, video safety and document AI. Named Outstanding Performer in Q2 and Q3 2020, and Q1 2021.", tags: ["Edge AI", "Robotics", "Video"],
-    proj: ["nav", "uav", "hrms", "docs"] }
+    line: "Self-driving, video safety and document AI. Named Outstanding Performer in Q2 and Q3 2020, and Q1 2021.", tags: ["Edge AI", "Robotics", "Video"],
+    proj: ["nav", "hrms", "docs"] }
 ];
 
 const SKILLS = [
@@ -208,10 +197,10 @@ const HEAT = {
 
 // Which projects used each skill (from the resume). Used to link skills to projects.
 const SKILL_PROJECTS = {
-  "Multi-object tracking": ["track", "hrms", "uav"], "Detection / segmentation": ["rt", "hrms", "nav", "uav", "docs"], "Pose & multi-view geometry": ["rt", "track"], "Camera calibration": ["track", "rt"],
-  "CUDA": ["rt", "uav"], "TensorRT / Triton": ["rt", "hrms"], "DeepStream / GStreamer": ["track", "rt", "hrms"], "LibTorch / ONNX": ["track", "rt"],
+  "Multi-object tracking": ["track", "hrms"], "Detection / segmentation": ["rt", "hrms", "nav", "docs"], "Pose & multi-view geometry": ["rt", "track"], "Camera calibration": ["track", "rt"],
+  "CUDA": ["rt"], "TensorRT / Triton": ["rt", "hrms"], "DeepStream / GStreamer": ["track", "rt", "hrms"], "LibTorch / ONNX": ["track", "rt"],
   "PyTorch": ["track", "rt", "mafat"], "GNNs": ["track"], "LLMs & RAG": ["sim"], "GANs / AutoEncoders": ["rt"],
-  "C++": ["track", "rt", "nav", "uav", "sim"], "Python": ["track", "rt", "sim", "docs", "mafat"], "ROS": ["nav"], "Docker / K8s / Argo": ["track", "sim", "hrms"]
+  "C++": ["track", "rt", "nav", "sim"], "Python": ["track", "rt", "sim", "docs", "mafat"], "ROS": ["nav"], "Docker / K8s / Argo": ["track", "sim", "hrms"]
 };
 // =============================================================================
 
@@ -236,24 +225,28 @@ function viz(type, seed = 1) {
   let r = seed * 9301 + 49297; const rnd = () => ((r = (r * 9301 + 49297) % 233280) / 233280);
   const W = 320, H = 200, o = [`<svg viewBox="0 0 ${W} ${H}" class="viz" aria-hidden="true" preserveAspectRatio="xMidYMid meet">`];
   const dash = (d = "-16") => `<animate attributeName="stroke-dashoffset" from="0" to="${d}" dur="1s" repeatCount="indefinite"/>`;
+  // a person, origin at the waist, about 25 units tall at s = 1
+  const fig = (x, y, s = 1, cls = "v-fig") => `<g transform="translate(${x} ${y}) scale(${s})"><circle cy="-11" r="3.3" class="${cls}"/><path d="M-4.5 -6.5h9a2 2 0 0 1 2 2v8h-2.6v7h-2.7v-6.5h-1.4v6.5h-2.7v-7h-2.6v-8a2 2 0 0 1 2-2z" class="${cls}"/></g>`;
+  // a small label chip: ID, status or flag
+  const tag = (x, y, t, bg = "v-tagbg", fg = "v-tagt") => `<rect x="${x}" y="${y}" width="${(t.length * 3.9 + 5).toFixed(1)}" height="8" rx="1.5" class="${bg}"/><text x="${x + 2.5}" y="${y + 6}" class="${fg}">${t}</text>`;
   if (type === "graph") {
-    // four camera views -> hierarchical graph -> one global ID on a top-down floor map
-    const cams = [[18, 18], [18, 62], [18, 106], [18, 150]];
-    cams.forEach(([x, y], i) => {
-      const bx = x + 12 + i * 9;
-      o.push(`<rect x="${x}" y="${y}" width="58" height="36" rx="3" class="v-tile"/><text x="${x + 3}" y="${y + 9}" class="v-lab">CAM ${i + 1}</text>
-      <rect x="${bx}" y="${y + 12}" width="10" height="18" class="v-box"><animate attributeName="x" values="${bx};${bx + 8};${bx}" dur="${3 + i * .4}s" repeatCount="indefinite"/></rect>
-      <path d="M${x + 58} ${y + 18} C 110 ${y + 18}, 110 ${i < 2 ? 60 : 140}, 130 ${i < 2 ? 60 : 140}" class="v-edge" fill="none">${dash()}</path>`);
+    // three cameras see the same people; a GNN links them, so each person gets one ID on a top-down map
+    const cams = [10, 112, 214], ids = [["03", "07", "11"], ["14", "07", "02"], ["05", "09", "07"]];
+    cams.forEach((x, c) => {
+      o.push(`<rect x="${x}" y="8" width="96" height="70" rx="3" class="v-tile"/><text x="${x + 4}" y="17" class="v-lab" style="font-size:7px">CAM ${c + 1}</text>`);
+      ids[c].forEach((id, k) => { const px = x + 20 + k * 28 + (rnd() - .5) * 6, py = 52 + (k % 2) * 6, me = id === "07", dx = (k === 1 ? -1 : 1) * (4 + rnd() * 5);
+        o.push(`<g><g transform="translate(${px.toFixed(1)} ${py})">${fig(0, 0, .9)}<rect x="-7.5" y="-15" width="15" height="26" class="${me ? "v-box" : "v-boxm"}"/>${tag(-7.5, -25, id, me ? "v-accbg" : "v-tagbg", me ? "v-tagi" : "v-tagt")}</g>
+          <animateTransform attributeName="transform" type="translate" values="0 0;${dx.toFixed(1)} 0;0 0" dur="${(3 + rnd() * 2).toFixed(1)}s" repeatCount="indefinite"/></g>`); });
+      o.push(`<path d="M${x + 48} 78 C ${x + 48} 88, 160 82, 160 88" class="v-edge" fill="none">${dash()}</path>`);
     });
-    o.push(`<circle cx="134" cy="60" r="7" class="v-ghost"/><circle cx="134" cy="140" r="7" class="v-ghost"/>
-      <path d="M141 60 C 160 60, 160 100, 176 100 M141 140 C 160 140, 160 100, 176 100" class="v-edge" fill="none">${dash()}</path>
-      <circle cx="188" cy="100" r="13" class="v-acc"/><circle cx="188" cy="100" r="13" class="v-box"><animate attributeName="r" values="13;24" dur="1.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="1.8s" repeatCount="indefinite"/></circle>
-      <text x="188" y="104" text-anchor="middle" class="v-big">09</text>
-      <line x1="201" y1="100" x2="216" y2="100" class="v-edge"/>
-      <rect x="218" y="40" width="94" height="120" rx="3" class="v-tile"/>`);
-    for (let gx = 0; gx < 6; gx++) for (let gy = 0; gy < 8; gy++) o.push(`<circle cx="${228 + gx * 15}" cy="${50 + gy * 14.5}" r=".9" class="v-ghost" style="fill-opacity:.6"/>`);
-    for (let i = 0; i < 7; i++) o.push(`<circle cx="${228 + rnd() * 74}" cy="${50 + rnd() * 100}" r="3" class="v-ghost"/>`);
-    o.push(`<circle r="4.5" class="v-acc"><animateMotion dur="7s" repeatCount="indefinite" path="M240 130 C 260 110, 280 120, 290 80 S 250 60, 240 130"/></circle><text x="222" y="172" class="v-lab">1 ID · ALL CAMS</text>`);
+    o.push(`<rect x="140" y="86" width="40" height="13" rx="6.5" class="v-accbg"/><text x="160" y="95" text-anchor="middle" class="v-tagi" style="font-size:7px">GNN</text><line x1="160" y1="99" x2="160" y2="108" class="v-edge"/>
+      <rect x="10" y="108" width="300" height="76" rx="3" class="v-tile"/>`);
+    ["03", "11", "14", "02", "05", "09", "07", "12", "06"].forEach((id, i) => { const cx = 34 + i * 31, cy = 146, rx = 8 + rnd() * 12, ry = 8 + rnd() * 14, me = id === "07",
+      d = `M${(cx - rx).toFixed(1)} ${cy} a${rx.toFixed(1)} ${ry.toFixed(1)} 0 1 0 ${(2 * rx).toFixed(1)} 0 a${rx.toFixed(1)} ${ry.toFixed(1)} 0 1 0 ${(-2 * rx).toFixed(1)} 0`;
+      if (me) o.push(`<path d="${d}" class="v-edge" fill="none" opacity=".45"/>`);
+      o.push(`<g>${me ? `<circle r="4" class="v-acc"/><circle r="4" class="v-box"><animate attributeName="r" values="4;10" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="1.6s" repeatCount="indefinite"/></circle>` : `<circle r="3.2" class="v-fig"/>`}<text x="5" y="-4" class="v-tagt"${me ? ' style="fill:var(--acc);font-weight:600"' : ""}>${id}</text>
+        <animateMotion dur="${(6 + rnd() * 5).toFixed(1)}s" repeatCount="indefinite" path="${d}"${i % 2 ? ' keyPoints="1;0" keyTimes="0;1" calcMode="linear"' : ""}/></g>`); });
+    o.push(`<text x="12" y="196" class="v-lab">3 CAMERAS → 1 ID PER PERSON · TOP-DOWN</text>`);
   } else if (type === "grid") {
     // 12 x 4K tiles flowing through 5 model stages
     for (let i = 0; i < 12; i++) { const x = 14 + (i % 3) * 46, y = 14 + Math.floor(i / 3) * 44, bx = x + 8 + rnd() * 20;
@@ -264,38 +257,88 @@ function viz(type, seed = 1) {
       <rect x="196" y="${y}" width="0" height="26" rx="4" class="v-hot"><animate attributeName="width" values="0;76;0" dur="2.4s" begin="${i * .3}s" repeatCount="indefinite"/></rect>`); });
     o.push(`<path d="M272 100 L298 100" class="v-edge">${dash()}</path><g transform="translate(300 100)"><polygon points="-6,-18 10,-10 10,10 -6,18" class="v-acc"/></g><text x="184" y="194" class="v-lab">A100 · TRITON · TENSORRT</text>`);
   } else if (type === "lidar") {
-    // occupancy grid + rotating LiDAR sweep + planned path to waypoint
-    const cx = 92, cy = 150;
-    for (let i = 0; i < 21; i++) for (let j = 0; j < 13; j++) { const x = 8 + i * 15, y = 4 + j * 15;
-      const occ = (rnd() > .86) || (i > 12 && i < 15 && j > 3 && j < 9) || (j < 2 && i < 8);
-      o.push(`<rect x="${x}" y="${y}" width="13" height="13" rx="1.5" class="${occ ? "v-box" : "v-tile"}" ${occ ? "" : `opacity="${(.25 + rnd() * .5).toFixed(2)}"`}/>`); }
-    o.push(`<g><path d="M${cx} ${cy} L ${cx + 150} ${cy - 40} A 155 155 0 0 0 ${cx + 120} ${cy - 100} Z" class="v-hot"/><animateTransform attributeName="transform" type="rotate" from="0 ${cx} ${cy}" to="360 ${cx} ${cy}" dur="4s" repeatCount="indefinite"/></g>
-      <path d="M${cx} ${cy} C 130 120, 160 150, 180 110 S 250 40, 288 34" class="v-edge" fill="none" stroke-width="2.5">${dash()}</path>
-      <rect x="${cx - 8}" y="${cy - 5}" width="16" height="11" rx="2" class="v-acc"/>
-      <g transform="translate(288 34)"><line x1="0" y1="0" x2="0" y2="-16" class="v-line" style="stroke-opacity:1"/><polygon points="0,-16 11,-12 0,-8" class="v-acc"/></g>
-      <text x="12" y="194" class="v-lab">LIDAR · 20 FPS · NO GPS</text>`);
-  } else if (type === "uav") {
-    o.push(`<rect x="12" y="12" width="296" height="176" rx="6" class="v-tile"/>`);
-    for (let i = 0; i < 5; i++) o.push(`<line x1="12" y1="${40 + i * 32}" x2="308" y2="${40 + i * 32}" class="v-line" style="stroke-opacity:.12"/>`);
-    o.push(`<g><g><line x1="-16" y1="-9" x2="16" y2="9" class="v-line" style="stroke-opacity:1"/><line x1="-16" y1="9" x2="16" y2="-9" class="v-line" style="stroke-opacity:1"/>
-      ${[[-16,-9],[16,9],[-16,9],[16,-9]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="8" ry="2.5" class="v-acc"/>`).join("")}
-      <rect x="-30" y="-24" width="60" height="48" class="v-box"/><text x="-30" y="-29" class="v-lab">UAV 0.97 · ID 3</text></g>
-      <animateMotion dur="9s" repeatCount="indefinite" path="M90 110 C 140 50, 220 60, 240 100 S 160 160, 90 110"/></g>
-      <path d="M90 110 C 140 50, 220 60, 240 100 S 160 160, 90 110" class="v-edge" fill="none" opacity=".5"/>
-      <text x="20" y="180" class="v-lab">JETSON XAVIER · FP16 · REAL TIME</text>`);
+    // top-down: LiDAR points build an occupancy grid around the truck while it drives a planned path to a waypoint
+    for (let x = 0; x <= 320; x += 16) o.push(`<line x1="${x}" y1="0" x2="${x}" y2="192" class="v-line" style="stroke-opacity:.06"/>`);
+    for (let y = 0; y <= 192; y += 16) o.push(`<line x1="0" y1="${y}" x2="320" y2="${y}" class="v-line" style="stroke-opacity:.06"/>`);
+    [[2, 2, 3, 2], [12, 1, 2, 2], [9, 9, 3, 2], [17, 7, 2, 3], [6, 6, 1, 1], [1, 7, 3, 1]].forEach(([c, rw, w, h]) => {
+      const X = c * 16, Y = rw * 16, Wd = w * 16, Hd = h * 16;
+      for (let i = 0; i < w; i++) for (let j = 0; j < h; j++) o.push(`<rect x="${X + i * 16 + 1}" y="${Y + j * 16 + 1}" width="14" height="14" rx="1.5" class="v-hot" style="opacity:.28"/>`);
+      o.push(`<rect x="${X + 1}" y="${Y + 1}" width="${Wd - 2}" height="${Hd - 2}" rx="2" class="v-box"/>`);
+      for (let k = 0; k < 4 + w * h * 3; k++) { const e = rnd(), [px, py] = [[X + e * Wd, Y], [X + Wd, Y + e * Hd], [X + e * Wd, Y + Hd], [X, Y + e * Hd]][Math.floor(rnd() * 4)];
+        o.push(`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r=".9" class="v-acc"/>`); }
+    });
+    const path = "M24 172 C 70 168, 96 140, 140 124 S 230 96, 296 30";
+    o.push(`<path d="${path}" class="v-edge" fill="none" stroke-width="2">${dash()}</path>`);
+    [[140, 124], [222, 99]].forEach(([x, y]) => o.push(`<rect x="${x - 3}" y="${y - 3}" width="6" height="6" transform="rotate(45 ${x} ${y})" class="v-tile" style="stroke:var(--acc)"/>`));
+    o.push(`<g transform="translate(296 30)"><line x1="0" y1="0" x2="0" y2="-15" class="v-line" style="stroke-opacity:1"/><polygon points="0,-15 11,-11.5 0,-8" class="v-acc"/></g><text x="250" y="16" class="v-lab">WAYPOINT</text>
+      <g><circle r="22" class="v-line" fill="none" stroke-dasharray="2 3" style="stroke-opacity:.35"/><circle r="38" class="v-line" fill="none" stroke-dasharray="2 4" style="stroke-opacity:.2"/>
+        <g><path d="M0 0 L 40 -12 A 42 42 0 0 1 40 12 Z" class="v-hot"/><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="1.2s" repeatCount="indefinite"/></g>
+        <rect x="-11" y="-5.5" width="15" height="11" rx="1.5" class="v-tile" style="stroke:var(--acc);stroke-width:1.4"/><rect x="5" y="-5" width="7" height="10" rx="2" class="v-acc"/>
+        <animateMotion dur="10s" repeatCount="indefinite" rotate="auto" path="${path}"/></g>
+      <rect x="4" y="182" width="190" height="14" rx="2" style="fill:var(--surface-2);opacity:.9"/><text x="8" y="192" class="v-lab">LIDAR → OCCUPANCY GRID · 20 FPS · NO GPS</text>`);
   } else if (type === "splat") {
-    for (let i = 0; i < 46; i++) { const x = 30 + rnd() * 260, y = 90 + rnd() * 90 - (x > 120 && x < 210 ? 50 * rnd() : 0);
-      o.push(`<ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="${(6 + rnd() * 16).toFixed(0)}" ry="${(4 + rnd() * 9).toFixed(0)}" class="v-acc" opacity="${(.08 + rnd() * .3).toFixed(2)}" transform="rotate(${(rnd() * 60 - 30).toFixed(0)} ${x.toFixed(0)} ${y.toFixed(0)})"/>`); }
-    o.push(`<g><polygon points="0,0 -46,70 46,70" class="v-hot"/><rect x="-14" y="-8" width="28" height="10" rx="3" class="v-acc"/><animateTransform attributeName="transform" type="translate" values="80 20;240 26;80 20" dur="8s" repeatCount="indefinite"/></g>
-      <text x="14" y="192" class="v-lab">GAUSSIAN SPLATS · DRONE VIEW</text>`);
+    // left: a small block of terrain rebuilt as Gaussian splats from drone footage; right: an LLM turns a plain order into a unit movement
+    // a small block of terrain rebuilt from drone footage: two peaks, shaded mesh, cut sides, splats on the surface
+    const g = (u, v, a, b, w) => Math.exp(-((u - a) ** 2 + (v - b) ** 2) / (2 * w * w));
+    const hgt = (u, v) => g(u, v, .3, .42, .12) + .68 * g(u, v, .72, .62, .11) + .04 * Math.sin(u * 9) * Math.cos(v * 7) + .05;
+    const P = (u, v, h) => [24 + u * 120 + v * 56, 172 - u * 8 - v * 58 - h * 82], pt = q => q.map(n => n.toFixed(1)).join(",");
+    const N = 14, base = -.2, edge = (f, rev) => { const a = []; for (let k = 0; k <= N; k++) a.push(f(k / N)); return rev ? a.reverse() : a; };
+    o.push(`<polygon points="${[...edge(t => P(t, 0, hgt(t, 0))), ...edge(t => P(t, 0, base), 1)].map(pt).join(" ")}" class="v-side"/>
+      <polygon points="${[...edge(t => P(1, t, hgt(1, t))), ...edge(t => P(1, t, base), 1)].map(pt).join(" ")}" class="v-side" style="fill-opacity:.2"/>`);
+    for (let j = N - 1; j >= 0; j--) for (let i = 0; i < N; i++) { const u0 = i / N, u1 = (i + 1) / N, v0 = j / N, v1 = (j + 1) / N;
+      const q = [P(u0, v0, hgt(u0, v0)), P(u1, v0, hgt(u1, v0)), P(u1, v1, hgt(u1, v1)), P(u0, v1, hgt(u0, v1))].map(pt).join(" ");
+      const shade = Math.min(.55, Math.max(.05, .2 - (hgt(u1, v0) - hgt(u0, v0)) * 2.2 + (hgt(u0, v1) - hgt(u0, v0)) * 1.2));
+      o.push(`<polygon points="${q}" class="v-tile" style="stroke-width:.4"/><polygon points="${q}" class="v-acc" opacity="${shade.toFixed(2)}"/>`); }
+    for (let k = 0; k < 46; k++) { const u = rnd(), v = rnd(), [x, y] = P(u, v, hgt(u, v));
+      o.push(`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${(1.6 + rnd() * 2.2).toFixed(1)}" ry="${(1 + rnd() * 1.2).toFixed(1)}" class="v-acc" opacity="${(.25 + rnd() * .35).toFixed(2)}"/>`); }
+    [[.12, .2], [.16, .3], [.85, .2], [.9, .32], [.55, .85]].forEach(([u, v]) => { for (let k = 0; k < 3; k++) { const [x, y] = P(u + (rnd() - .5) * .05, v + (rnd() - .5) * .05, hgt(u, v));
+      o.push(`<polygon points="${x.toFixed(1)},${(y - 9).toFixed(1)} ${(x + 3).toFixed(1)},${y.toFixed(1)} ${(x - 3).toFixed(1)},${y.toFixed(1)}" class="v-tree"/>`); } });
+    o.push(`<polyline points="${edge(t => { const u = .05 + t * .9, v = .18 + .5 * t * t; return P(u, v, hgt(u, v) + .01); }).map(pt).join(" ")}" class="v-edge" fill="none" style="stroke-opacity:.8"/>`);
+    o.push(`<g><polygon points="0,4 -38,92 38,92" class="v-hot" style="opacity:.1"/><path d="M-38 92 L0 4 L38 92" class="v-edge" fill="none" style="stroke-opacity:.6"/><rect x="-12" y="-4" width="24" height="8" rx="3" class="v-acc"/><line x1="-18" y1="-6" x2="-6" y2="-6" class="v-line" style="stroke-opacity:.8"/><line x1="6" y1="-6" x2="18" y2="-6" class="v-line" style="stroke-opacity:.8"/>
+        <animateTransform attributeName="transform" type="translate" values="70 6;150 10;70 6" dur="9s" repeatCount="indefinite"/></g>
+      <text x="14" y="196" class="v-lab">LOCAL TERRAIN FROM DRONE FOOTAGE</text>
+      <rect x="208" y="8" width="104" height="184" rx="4" class="v-tile"/><text x="214" y="20" class="v-lab" style="font-size:7px">SCENARIO · LLM</text>
+      <rect x="214" y="26" width="92" height="30" rx="4" class="v-ghost"/><text x="219" y="38" class="v-txt">2nd platoon: wedge,</text><text x="219" y="49" class="v-txt">move north-east</text>`);
+    for (let i = 0; i <= 4; i++) o.push(`<line x1="214" y1="${70 + i * 24}" x2="306" y2="${70 + i * 24}" class="v-line" style="stroke-opacity:.18"/><line x1="${214 + i * 23}" y1="70" x2="${214 + i * 23}" y2="166" class="v-line" style="stroke-opacity:.18"/>`);
+    o.push(`<path d="M226 156 L 292 84" class="v-edge" fill="none">${dash()}</path><polygon points="294,82 284,85 291,92" class="v-acc"/>
+      <g>${[[0, 0], [-9, 7], [9, 7]].map(([x, y]) => `<polygon points="${x},${y - 5} ${x + 4.5},${y + 3} ${x - 4.5},${y + 3}" class="v-acc"/>`).join("")}<animateMotion dur="5s" repeatCount="indefinite" path="M230 150 L 284 92"/></g>
+      <text x="214" y="182" class="v-lab" style="font-size:7px">LAT-LONG · CGF IN C++</text>`);
   } else if (type === "cams") {
-    for (let i = 0; i < 40; i++) { const x = 12 + (i % 8) * 38, y = 12 + Math.floor(i / 8) * 36; const hot = rnd() > .84;
-      o.push(`<rect x="${x}" y="${y}" width="32" height="30" rx="2" class="v-tile"/>${hot ? `<rect x="${x + 9}" y="${y + 6}" width="12" height="18" class="v-box"><animate attributeName="opacity" values="1;.2;1" dur="${1.2 + rnd()}s" repeatCount="indefinite"/></rect>` : ""}`); }
+    // one live feed checked for distancing and face masks, with breaches flagged; the other feeds on the right
+    const dur = 'dur="5s" repeatCount="indefinite"', kt = 'keyTimes="0;.4;.6;1"';
+    o.push(`<rect x="8" y="8" width="200" height="146" rx="3" class="v-tile"/><text x="13" y="18" class="v-lab" style="font-size:7px">CAM 17 · LIVE</text>
+      <circle cx="200" cy="15" r="2.5" class="v-warnbg"><animate attributeName="opacity" values="1;.2;1" dur="1.2s" repeatCount="indefinite"/></circle>
+      <line x1="8" y1="136" x2="208" y2="136" class="v-line" style="stroke-opacity:.15"/>
+      <g transform="translate(150 70)">${fig(0, 0, .9)}<rect x="-2.8" y="-11" width="5.6" height="2.6" rx=".8" class="v-okbg"/><rect x="-7.5" y="-15" width="15" height="26" class="v-ok"/>${tag(-7.5, -25, "MASK OK", "v-okbg", "v-tagi")}</g>
+      <g><g transform="translate(40 118)">${fig(0, 0, 1.5)}<rect x="-11" y="-23" width="22" height="40" class="v-ok"/></g><animateTransform attributeName="transform" type="translate" values="0 0;26 0;26 0;0 0" ${kt} ${dur}/></g>
+      <g><g transform="translate(120 118)">${fig(0, 0, 1.5)}<rect x="-11" y="-23" width="22" height="40" class="v-ok"/></g><animateTransform attributeName="transform" type="translate" values="0 0;-26 0;-26 0;0 0" ${kt} ${dur}/></g>
+      <g opacity="0"><rect x="55" y="95" width="22" height="40" class="v-warn"/><rect x="83" y="95" width="22" height="40" class="v-warn"/><line x1="77" y1="128" x2="83" y2="128" class="v-warn"/>
+        ${tag(60, 82, "TOO CLOSE", "v-warnbg", "v-tagi")}<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.38;.42;.6;.64" ${dur} calcMode="discrete"/></g>
+      <g transform="translate(176 120)">${fig(0, 0, 1.5)}<rect x="-8" y="-24" width="16" height="13" class="v-warn"><animate attributeName="opacity" values="1;.25;1" dur="1.1s" repeatCount="indefinite"/></rect>${tag(-16, -35, "NO MASK", "v-warnbg", "v-tagi")}</g>
+      <text x="218" y="20" class="v-lab" style="font-size:7px">40 CAMERAS</text>`);
+    for (let i = 0; i < 40; i++) { const x = 218 + (i % 5) * 19, y = 28 + Math.floor(i / 5) * 18, me = i === 16, hot = [3, 11, 22, 34].includes(i);
+      o.push(`<rect x="${x}" y="${y}" width="16" height="14" rx="1.5" class="${me ? "v-box" : hot ? "v-warn" : "v-tile"}"${me ? ' style="fill:var(--soft)"' : ""}>${hot ? `<animate attributeName="opacity" values="1;.3;1" dur="${(1 + rnd()).toFixed(1)}s" repeatCount="indefinite"/>` : ""}</rect>`); }
+    o.push(`<text x="10" y="172" class="v-lab">DISTANCING + FACE MASKS · FLAGGED LIVE</text>`);
   } else if (type === "table") {
-    o.push(`<rect x="60" y="14" width="200" height="172" rx="4" class="v-tile"/>`);
-    for (let j = 0; j < 7; j++) o.push(`<line x1="74" y1="${62 + j * 16}" x2="246" y2="${62 + j * 16}" class="v-line" style="stroke-opacity:.3"/>`);
-    o.push(`<rect x="72" y="24" width="90" height="22" class="v-box"/><rect x="72" y="56" width="176" height="114" class="v-box" stroke-dasharray="4 3"/>
-      <rect x="72" y="56" width="60" height="114" class="v-hot"><animate attributeName="x" values="72;132;188;72" dur="3s" repeatCount="indefinite"/></rect>`);
+    // a scanned invoice: find the header and the table, then read each field into a clean record
+    const scrib = (x, y, w, op = .35) => `<line x1="${x}" y1="${y}" x2="${(x + w).toFixed(1)}" y2="${y}" class="v-line" style="stroke-opacity:${op};stroke-width:1.6;stroke-linecap:round"/>`;
+    o.push(`<rect x="10" y="8" width="168" height="184" rx="3" class="v-tile"/>
+      <rect x="20" y="18" width="20" height="14" rx="2" class="v-ghost"/><text x="44" y="25" class="v-txt" style="font-weight:600">Acme Supplies Ltd</text>${scrib(44, 30, 44, .3)}
+      <text x="168" y="25" text-anchor="end" class="v-txt" style="font-weight:600;font-size:8px">INVOICE</text><text x="168" y="32" text-anchor="end" class="v-lab" style="font-size:5.5px">No. 0042 · 12/03/2021</text>`);
+    for (let i = 0; i < 3; i++) o.push(scrib(20, 44 + i * 5, 34 + rnd() * 26));
+    o.push(`<rect x="18" y="62" width="152" height="10" class="v-ghost"/><text x="22" y="69" class="v-lab" style="font-size:5.5px">ITEM</text><text x="118" y="69" class="v-lab" style="font-size:5.5px">QTY</text><text x="166" y="69" text-anchor="end" class="v-lab" style="font-size:5.5px">AMOUNT</text>`);
+    ["120.00", "480.00", "64.50", "310.00", "265.50"].forEach((a, i) => { const y = 74 + i * 13;
+      o.push(`${scrib(22, y + 6, 40 + rnd() * 44, .4)}<text x="120" y="${y + 8}" class="v-txt">${1 + Math.floor(rnd() * 9)}</text><text x="166" y="${y + 8}" text-anchor="end" class="v-txt">${a}</text><line x1="18" y1="${y + 12}" x2="170" y2="${y + 12}" class="v-line" style="stroke-opacity:.12"/>`); });
+    o.push(`<text x="106" y="149" class="v-lab" style="font-size:6px">TOTAL</text><text x="166" y="149" text-anchor="end" class="v-txt" style="font-weight:600">1,240.00</text>
+      <path d="M22 172 c6 -10 10 6 16 -2 s8 -8 12 0 s6 6 12 -4" class="v-line" fill="none" style="stroke-opacity:.5;stroke-width:1.2"/><line x1="20" y1="178" x2="78" y2="178" class="v-line" style="stroke-opacity:.25"/>
+      <rect x="16" y="14" width="156" height="22" class="v-box"/><rect x="16" y="60" width="156" height="79" class="v-box" stroke-dasharray="4 3"/><rect x="102" y="141" width="70" height="12" class="v-box"/>
+      <rect x="16" y="73" width="156" height="13" class="v-hot"><animate attributeName="y" values="73;86;99;112;125" dur="3s" calcMode="discrete" repeatCount="indefinite"/></rect>
+      <rect x="188" y="8" width="124" height="184" rx="3" class="v-tile"/><text x="194" y="20" class="v-lab" style="font-size:7px">EXTRACTED FIELDS</text>
+      <path d="M172 25 C 180 25, 182 40, 188 40" class="v-edge" fill="none">${dash()}</path>`);
+    [["VENDOR", "Acme Supplies Ltd"], ["INVOICE NO.", "0042"], ["DATE", "12/03/2021"], ["LINE ITEMS", "5"], ["TOTAL", "1,240.00"]].forEach(([k, v], i) => { const y = 32 + i * 28;
+      o.push(`<text x="194" y="${y + 6}" class="v-lab" style="font-size:5.5px">${k}</text><rect x="194" y="${y + 9}" width="112" height="13" rx="2" class="v-tagbg"/>
+        <text x="198" y="${y + 18}" class="v-txt">${v}<animate attributeName="opacity" values="0;1;0" keyTimes="0;${(.1 + i * .14).toFixed(2)};.92" dur="5s" calcMode="discrete" repeatCount="indefinite"/></text>`); });
+    o.push(`<text x="194" y="184" class="v-lab" style="font-size:6.5px">ACCURACY 70% → 90%+</text>`);
   } else if (type === "radar") {
     let d = "M10 70"; for (let x = 10; x <= 310; x += 4) d += ` L${x} ${(70 + Math.sin(x / 9) * 26 * Math.sin(x / 60) + (rnd() - .5) * 16).toFixed(1)}`;
     o.push(`<path d="${d}" class="v-edge" fill="none" stroke-dasharray="none"/>`);

@@ -1,6 +1,6 @@
 :root{
   --bg:#F4F6F9; --grid:rgba(36,87,245,.05); --surface:#FFFFFF; --surface-2:#EEF1F6; --ink:#0D1525; --muted:#556074; --line:#D9DFE8;
-  --acc:#2457F5; --acc-ink:#FFFFFF; --soft:rgba(36,87,245,.08); --ok:#0A8F63;
+  --acc:#2457F5; --acc-ink:#FFFFFF; --soft:rgba(36,87,245,.08); --ok:#0A8F63; --warn:#D92D20;
   --det:#2457F5; --det-ink:#FFFFFF; --halo:rgba(36,87,245,.16);
   --sans:"Geist",system-ui,sans-serif; --mono:"Geist Mono",ui-monospace,monospace; --serif:"Fraunces",Georgia,serif;
   --shadow:0 1px 0 rgba(13,21,37,.03),0 10px 30px -18px rgba(13,21,37,.25);
@@ -8,12 +8,12 @@
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#090E18; --grid:rgba(124,156,255,.055); --surface:#0F1626; --surface-2:#141D31; --ink:#E3E9F4; --muted:#8F9AB0; --line:#1F2A40;
-  --acc:#7C9CFF; --acc-ink:#0A0F1A; --soft:rgba(124,156,255,.11); --ok:#3BE0A1; --det:#7C9CFF; --det-ink:#0A0F1A; --halo:rgba(124,156,255,.30);
+  --acc:#7C9CFF; --acc-ink:#0A0F1A; --soft:rgba(124,156,255,.11); --ok:#3BE0A1; --warn:#FF7A6B; --det:#7C9CFF; --det-ink:#0A0F1A; --halo:rgba(124,156,255,.30);
   
   --shadow:0 0 0 1px rgba(255,255,255,.015),0 14px 34px -18px rgba(0,0,0,.7); color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#090E18; --grid:rgba(124,156,255,.055); --surface:#0F1626; --surface-2:#141D31; --ink:#E3E9F4; --muted:#8F9AB0; --line:#1F2A40;
-  --acc:#7C9CFF; --acc-ink:#0A0F1A; --soft:rgba(124,156,255,.11); --ok:#3BE0A1; --det:#7C9CFF; --det-ink:#0A0F1A; --halo:rgba(124,156,255,.30);
+  --acc:#7C9CFF; --acc-ink:#0A0F1A; --soft:rgba(124,156,255,.11); --ok:#3BE0A1; --warn:#FF7A6B; --det:#7C9CFF; --det-ink:#0A0F1A; --halo:rgba(124,156,255,.30);
   
   --shadow:0 0 0 1px rgba(255,255,255,.015),0 14px 34px -18px rgba(0,0,0,.7); color-scheme:dark}
 *{box-sizing:border-box}
@@ -232,6 +232,14 @@ article.lr{max-width:780px;margin:0 auto;padding:36px 24px 80px}
 .viz .v-lab{font:500 9px var(--mono);fill:var(--muted)}
 .viz .v-big{font:600 12px var(--mono);fill:var(--acc-ink)}
 .viz .v-hot{fill:var(--acc);opacity:.15}
+.viz .v-fig{fill:var(--ink);fill-opacity:.42}
+.viz .v-side{fill:var(--ink);fill-opacity:.12;stroke:var(--line);stroke-width:.6} .viz .v-tree{fill:var(--ink);fill-opacity:.55}
+.viz .v-boxm{fill:none;stroke:var(--ink);stroke-opacity:.35;stroke-width:1.2}
+.viz .v-ok{fill:none;stroke:var(--ok);stroke-width:1.4} .viz .v-okbg{fill:var(--ok)}
+.viz .v-warn{fill:none;stroke:var(--warn);stroke-width:1.8} .viz .v-warnbg{fill:var(--warn)}
+.viz .v-accbg{fill:var(--acc)} .viz .v-tagbg{fill:var(--surface);stroke:var(--line);stroke-width:.6}
+.viz .v-tagt{font:500 6px var(--mono);fill:var(--muted)} .viz .v-tagi{font:600 6px var(--mono);fill:var(--acc-ink)}
+.viz .v-txt{font:500 6.5px var(--sans);fill:var(--ink);fill-opacity:.75}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 @media (max-width:1040px){
   .hero{padding-top:44px;padding-bottom:56px} .hero-grid{grid-template-columns:1fr;gap:40px} .spec{width:220px;margin-top:8px;padding:22px 20px 0} .c2,.c3{display:none} .c4{right:-20px}
