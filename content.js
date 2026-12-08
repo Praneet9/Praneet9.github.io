@@ -195,8 +195,9 @@ const SKILLS = [
 // These values are ESTIMATES from the resume bullets, not facts from it.
 // Depth per role: 0 = not used, 1 = used, 2 = regular, 3 = core.
 // Columns: Blackstraw, DLA (Deep Learning Analytics), Hadean, Hudl.
-// Used by the skill treemap. Edit here only.
+// Used by the skills heatmap. Edit here only.
 const HEAT_COLS = ["Blackstraw", "DLA", "Hadean", "Hudl"];
+const HEAT_YEARS = ["2019–21", "2021–22", "2024–25", "2025–now"];
 const HEAT = {
   "Multi-object tracking": [2,2,0,3], "Detection / segmentation": [3,3,1,2], "Pose & multi-view geometry": [0,3,1,2], "Camera calibration": [0,2,0,3],
   "CUDA": [2,3,0,1], "TensorRT / Triton": [3,3,0,1], "DeepStream / GStreamer": [2,3,0,3], "LibTorch / ONNX": [1,3,0,3],
@@ -213,6 +214,14 @@ const SKILL_PROJECTS = {
   "C++": ["track", "rt", "nav", "uav", "sim"], "Python": ["track", "rt", "sim", "docs", "mafat"], "ROS": ["nav"], "Docker / K8s / Argo": ["track", "sim", "hrms"]
 };
 // =============================================================================
+
+// Full toolkit, copied from the Technical Skills section of resume.tex
+const TOOLKIT = [
+  { g: "Development", s: ["Python", "C", "C++", "CUDA", "SQL", "Flask", "Django", "FastAPI", "Redis", "Kafka", "ROS", "Bash"] },
+  { g: "Machine learning", s: ["PyTorch", "PyTorch Distributed", "TensorFlow", "Keras", "scikit-learn"] },
+  { g: "Deployment", s: ["Git", "Docker", "Kubernetes", "Argo Workflows", "GitHub Actions", "DeepStream", "GStreamer", "TensorRT", "Triton", "ONNX", "OpenVINO", "AWS"] },
+  { g: "Libraries", s: ["LibTorch", "OpenCV", "HuggingFace", "NLTK", "cuDF", "Pandas", "NumPy", "Matplotlib"] }
+];
 
 const OSS = [
   { n: "pufferfish-software", d: "Core deployment contributor, open-source low-cost ventilator", u: "https://github.com/pez-globo/pufferfish-software" },
