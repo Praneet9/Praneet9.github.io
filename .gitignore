@@ -212,3 +212,9 @@ Temporary Items
 .history
 
 # End of https://www.gitignore.io/api/macos,visualstudiocode
+### Not published (redesign/ lives on the redesign branch) ###
+redesign/
+resume.tex
+face.png
+face2.jpg
+.DS_Store

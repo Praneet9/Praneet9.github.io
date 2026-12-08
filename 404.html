@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found · Praneet Bomma</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F6F9;--grid:rgba(36,87,245,.05);--ink:#0D1525;--muted:#556074;--line:#D9DFE8;--acc:#2457F5;--acc-ink:#fff;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#090E18;--grid:rgba(124,156,255,.055);--ink:#E3E9F4;--muted:#8F9AB0;--line:#1F2A40;--acc:#7C9CFF;--acc-ink:#0A0F1A}}
+body{margin:0;min-height:100dvh;display:grid;place-content:center;justify-items:center;gap:16px;text-align:center;padding:24px;color:var(--ink);font:16px/1.5 "Geist",system-ui,sans-serif;
+  background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+svg{width:120px;stroke-linecap:round;stroke-width:5%;fill:none}
+.base{stroke:var(--line)} use{stroke:var(--acc);animation:inf 1.4s linear infinite}
+@keyframes inf{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){use{animation:none}}
+.k{font:500 12px "Geist Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+h1{margin:0;font-size:clamp(28px,5vw,44px);letter-spacing:-.04em;font-weight:600}
+a{display:inline-block;margin-top:8px;background:var(--acc);color:var(--acc-ink);border-radius:9px;padding:11px 16px;font-weight:500;text-decoration:none}
+</style>
+</head>
+<body>
+<svg viewBox="-2000 -1000 4000 2000" aria-hidden="true"><path id="inf" class="base" d="M354-354A500 500 0 1 1 354 354L-354-354A500 500 0 1 0-354 354z"/><use href="#inf" stroke-dasharray="1570 5143" stroke-dashoffset="6713"/></svg>
+<span class="k">404 · this page is a myth</span>
+<h1>Nothing lives at this address.</h1>
+<a href="/">Go to the home page</a>
+</body>
+</html>
