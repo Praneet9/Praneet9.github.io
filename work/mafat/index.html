@@ -46,11 +46,15 @@
 <footer id="contact"><div class="wrap">
   <div><div class="m acc">// contact</div><h2>Get in touch</h2><p>Have a model that needs to leave the notebook? Email is the fastest way to reach me.</p></div>
   <div style="display:grid;gap:12px;justify-items:start"><a class="btn" href="mailto:praneetbomma@gmail.com">praneetbomma@gmail.com</a>
-    <div class="links"><a href="https://github.com/Praneet9">GitHub</a><a href="https://linkedin.com/in/praneet9">LinkedIn</a><a href="/Praneet.pdf">Résumé (PDF)</a></div></div>
+    <div class="links"><a href="https://github.com/Praneet9">GitHub</a><a href="https://linkedin.com/in/praneet9">LinkedIn</a><a href="/Praneet.pdf">Résumé (PDF)</a></div>
+    <p class="m muted updated">Last updated <time id="updated"></time></p></div>
 </div></footer>
 <script>
 document.getElementById('theme').onclick = function () { var d = (document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
   var t = d ? 'light' : 'dark'; document.documentElement.dataset.theme = t; try { localStorage.setItem('theme', t) } catch (e) {} };
+// last updated: GitHub Pages sends the deploy time as Last-Modified, so this follows every push
+(function () { var d = new Date(document.lastModified), t = document.getElementById('updated'); if (isNaN(d)) return t.parentNode.remove();
+  t.dateTime = d.toISOString().slice(0, 10); t.textContent = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); })();
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('svg.viz').forEach(function (s) { s.pauseAnimations() });
 </script>
 </body>

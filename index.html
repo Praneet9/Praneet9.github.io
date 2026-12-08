@@ -85,7 +85,6 @@
         <p>I like the point where the maths meets the hardware. A model gets interesting for me once it runs on a real stream, all day, without falling over.</p>
         <p>Before the GPUs, I played cricket professionally for a short time. I'm still a die-hard Manchester United fan. I hold an MSc in Autonomous and Intelligent Systems from the University of Sheffield, with Distinction.</p>
         <p class="quote">“Curiosity might have killed the cat, but it also cured polio.”</p>
-        <p class="m muted">My motto since the first version of this site.</p>
       </div></div>
       <div class="card"><div class="bd list2" id="oss"></div></div>
     </div>
@@ -95,7 +94,8 @@
 <footer id="contact"><div class="wrap">
   <div><div class="m acc">// contact</div><h2>Get in touch</h2><p>Have a model that needs to leave the notebook? Email is the fastest way to reach me.</p></div>
   <div style="display:grid;gap:12px;justify-items:start"><a class="btn" href="mailto:praneetbomma@gmail.com">praneetbomma@gmail.com</a>
-    <div class="links"><a href="https://github.com/Praneet9">GitHub</a><a href="https://linkedin.com/in/praneet9">LinkedIn</a><a href="Praneet.pdf">Résumé (PDF)</a></div></div>
+    <div class="links"><a href="https://github.com/Praneet9">GitHub</a><a href="https://linkedin.com/in/praneet9">LinkedIn</a><a href="Praneet.pdf">Résumé (PDF)</a></div>
+    <p class="m muted updated">Last updated <time id="updated"></time></p></div>
 </div></footer>
 
 
@@ -180,6 +180,9 @@ $('#oss').innerHTML = `<p class="lbl">Open source</p>` + OSS.map(o => `<a href="
   `<p class="lbl" style="margin-top:20px">Honours</p><a href="#experience"><b>Outstanding Performer, 3 times</b><span>Blackstraw.ai · Q2, Q3 2020 · Q1 2021</span></a>
   <a href="#experience"><b>MSc with Distinction</b><span>University of Sheffield</span></a><a href="work/mafat/"><b>23rd in the world, MAFAT radar challenge</b><span>case →</span></a>`;
 calmViz();
+// last updated: GitHub Pages sends the deploy time as Last-Modified, so this follows every push
+(function () { var d = new Date(document.lastModified), t = document.getElementById('updated'); if (isNaN(d)) return t.parentNode.remove();
+  t.dateTime = d.toISOString().slice(0, 10); t.textContent = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); })();
 // hide the loader once the page is ready (at once for reduced motion)
 addEventListener('load', () => setTimeout(() => $('#loader').classList.add('done'), matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 500));
 </script>
