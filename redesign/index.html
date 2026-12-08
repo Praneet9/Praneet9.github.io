@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio Redesign Concepts</title>
+<meta name="claude:search" content="A hub page linking to four working design concepts for a personal portfolio website. Each row shows a screenshot thumbnail and a short description, and opens a full interactive mockup with light and dark themes. Also called a design review or concept board.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Layout: one column of three wide concept rows, screenshot left, notes right */
+:root{--bg:#f3f4f6;--fg:#14171c;--muted:#5b6270;--card:#ffffff;--line:#dde0e6;--accent:#3b5bdb;
+--display:"Space Grotesk",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1116;--fg:#e8eaee;--muted:#9aa1ad;--card:#161a21;--line:#262b34;--accent:#8ea2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1116;--fg:#e8eaee;--muted:#9aa1ad;--card:#161a21;--line:#262b34;--accent:#8ea2ff;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:48px 64px}
+main{max-width:1080px;margin:0 auto;display:grid;gap:28px}
+h1{font:700 clamp(28px,4vw,40px)/1.1 var(--display);margin:0;text-wrap:balance}
+.lede{color:var(--muted);max-width:65ch;margin:8px 0 0}
+.row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+@media (max-width:760px){.row{grid-template-columns:1fr}}
+.shot{display:block;border-radius:6px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/10;max-width:100%}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top}
+.tag{font:12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+h2{font:700 24px/1.2 var(--display);margin:4px 0 8px}
+.row p{margin:0 0 10px;color:var(--muted);min-width:0}
+.go{display:inline-block;margin-top:6px;font-weight:500;color:var(--accent);text-decoration:none}
+.go:hover,.go:focus-visible{text-decoration:underline}
+.rec{border-left:3px solid var(--accent);padding:4px 0 4px 16px;max-width:75ch}
+.rec p{margin:0}
+</style>
+<main>
+  <header>
+    <h1>Three directions for praneet.me, and the pick</h1>
+    <p class="lede">Each concept is a working page with real content, a light and dark theme, and layers you can open. Open one, skim it like a recruiter would, then click a skill or a project to go deeper.</p>
+  </header>
+
+  <section class="row">
+    <a class="shot" href="concept-a.html"><img src="shots/concept-a.png" alt="Concept A, Inference, desktop dark view"></a>
+    <div><div class="tag">Concept A</div><h2>Inference</h2>
+      <p>The site reads like a vision model's output. The headline "I make machines see." and your avatar sit in detection boxes.</p>
+      <p>The hero is a live feed that cycles through robotics, multi-camera, drones, defence and documents. It is the boldest and also the busiest.</p>
+      <a class="go" href="concept-a.html">Open concept A →</a></div>
+  </section>
+
+  <section class="row">
+    <a class="shot" href="concept-b.html"><img src="shots/concept-b.png" alt="Concept B, The Profile, desktop light view"></a>
+    <div><div class="tag">Concept B</div><h2>The Profile</h2>
+      <p>A magazine profile in a serif face, with a "By the numbers" sidebar and long-read project pages.</p>
+      <p>It is the calmest and the easiest for non-technical readers, but it says "vision engineer" least at a glance.</p>
+      <a class="go" href="concept-b.html">Open concept B →</a></div>
+  </section>
+
+  <section class="row">
+    <a class="shot" href="concept-c.html"><img src="shots/concept-c.png" alt="Concept C, Pipeline, desktop dark view"></a>
+    <div><div class="tag">Concept C</div><h2>Pipeline</h2>
+      <p>An engineering blueprint. Your three skills are nodes in a pipeline you can click, and each opens its proof.</p>
+      <p>All eight projects sit in a list with a detail viewer. The career is shown as a commit log. It has the clearest path from glance to detail.</p>
+      <a class="go" href="concept-c.html">Open concept C →</a></div>
+  </section>
+
+  <section class="row">
+    <a class="shot" href="concept-d.html"><img src="shots/concept-d.png" alt="Concept D, Recommended build, desktop dark view"></a>
+    <div><div class="tag">Concept D · Recommended build</div><h2>Pipeline, built out</h2>
+      <p>Concept C's look, structure and hero: the big headline and your avatar as an annotated spec sheet. Case pages use a serif headline.</p>
+      <p>Skills link to the projects that used them. Each case has its own shareable link, and you can step to the next case. This is the one to build.</p>
+      <a class="go" href="concept-d.html">Open concept D →</a></div>
+  </section>
+
+  <div class="rec"><p><strong>Recommended:</strong> Concept D. It keeps C's look, structure and hero, adds skill-to-project links and full case pages, and uses B's serif only for case headlines.</p></div>
+</main>

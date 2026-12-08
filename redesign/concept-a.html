@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Praneet Bomma, ML Engineer</title>
+<meta name="description" content="Praneet Bomma, machine learning engineer in London. Computer vision that runs in real time.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<script>
+  // theme before paint: stored choice > OS preference
+  (function(){try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}})();
+</script>
+<style>
+:root{
+  --bg:#F2F2EF; --surface:#FFFFFF; --surface-2:#E8E8E3; --ink:#15171C; --muted:#5A5E68; --line:#D6D7D2;
+  --acc2:#3346A8; --acc2-soft:rgba(51,70,168,.08); --hud:#C2410C; --hud-ink:#FFFFFF; --ghost:rgba(19,32,26,.10);
+  --shadow:0 1px 0 rgba(0,0,0,.04),0 8px 24px -12px rgba(19,32,26,.18);
+  --mono:"JetBrains Mono",ui-monospace,monospace; --sans:"Space Grotesk",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0C0D10; --surface:#14161B; --surface-2:#1B1E25; --ink:#ECEDF0; --muted:#969BA6; --line:#272A33;
+  --acc2:#8FA0FF; --acc2-soft:rgba(143,160,255,.10); --hud:#D4FF3A; --hud-ink:#0A120F; --ghost:rgba(230,239,233,.10);
+  --shadow:0 0 0 1px rgba(255,255,255,.02),0 12px 30px -14px rgba(0,0,0,.6); color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0C0D10; --surface:#14161B; --surface-2:#1B1E25; --ink:#ECEDF0; --muted:#969BA6; --line:#272A33;
+  --acc2:#8FA0FF; --acc2-soft:rgba(143,160,255,.10); --hud:#D4FF3A; --hud-ink:#0A120F; --ghost:rgba(230,239,233,.10);
+  --shadow:0 0 0 1px rgba(255,255,255,.02),0 12px 30px -14px rgba(0,0,0,.6); color-scheme:dark;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.muted{color:var(--muted)}
+:focus-visible{outline:2px solid var(--hud);outline-offset:3px;border-radius:4px}
+/* --- nav --- */
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:60px}
+.logo{font-family:var(--mono);font-weight:600;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo b{border:1.5px solid var(--hud);padding:1px 6px;color:var(--ink)}
+.logo span{background:var(--hud);color:var(--hud-ink);font-size:11px;padding:2px 5px}
+nav.links{margin-left:auto;display:flex;gap:22px}
+nav.links a{text-decoration:none;font-size:14px;color:var(--muted)} nav.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font:500 14px var(--sans);text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:hover{transform:translateY(-1px)}
+.icon-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.icon-btn svg{width:18px;height:18px}
+.theme-dark-only{display:none}
+:root[data-theme="dark"] .theme-dark-only{display:block} :root[data-theme="dark"] .theme-light-only{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .theme-dark-only{display:block}:root:not([data-theme="light"]) .theme-light-only{display:none}}
+/* avatar as a detection */
+.who{display:flex;align-items:flex-end;gap:16px;margin-bottom:26px}
+.det{position:relative;display:inline-block;line-height:0;padding:4px}
+.det img{display:block;height:auto;position:relative}
+.det{background:radial-gradient(60% 55% at 50% 45%,color-mix(in srgb,var(--acc2) 30%,transparent),transparent 75%)}
+.det::before{content:"";position:absolute;inset:0;border:2px solid var(--hud)}
+.det-tag{position:absolute;left:-2px;bottom:100%;background:var(--hud);color:var(--hud-ink);font:600 10px/1 var(--mono);padding:3px 5px;white-space:nowrap;letter-spacing:.03em}
+.portrait{background:radial-gradient(45% 60% at 50% 50%,color-mix(in srgb,var(--acc2) 22%,transparent),transparent 80%),var(--surface-2);border-radius:10px;display:grid;place-items:center;padding:34px 0 18px;margin:-6px -6px 18px}
+.sub-box{position:absolute;left:2%;top:30%;width:24%;height:30%;border:1.5px dashed var(--acc2)}
+.sub-box .det-tag{background:var(--acc2);color:var(--bg);bottom:auto;top:100%;left:-1px;transform:translateY(2px)}
+/* --- hero --- */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;padding:64px 0 40px}
+.eyebrow{display:flex;gap:10px;align-items:center;color:var(--acc2);margin-bottom:22px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--hud);box-shadow:0 0 0 4px color-mix(in srgb,var(--hud) 25%,transparent);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px transparent}}
+h1{font-size:clamp(40px,6vw,76px);line-height:.98;letter-spacing:-.035em;margin:0 0 26px;font-weight:700}
+.bbox{position:relative;display:inline-block;padding:0 .12em;margin-top:.42em}
+.bbox::before{content:"";position:absolute;inset:-.04em -.02em;border:2px solid var(--hud);pointer-events:none}
+.bbox .tag{position:absolute;left:-2px;bottom:100%;transform:translateY(-1px);background:var(--hud);color:var(--hud-ink);font:600 11px/1 var(--mono);padding:4px 6px;letter-spacing:.04em;white-space:nowrap;text-transform:none}
+.lede{font-size:19px;color:var(--muted);max-width:34em;margin:0 0 28px} .lede strong{color:var(--ink);font-weight:500}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.feed{position:relative;aspect-ratio:16/11;border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden}
+.feed svg{position:absolute;inset:0;width:100%;height:100%}
+.feed .hud-top{position:absolute;left:14px;right:14px;top:12px;display:flex;justify-content:space-between;color:var(--muted);z-index:2}
+.feed .hud-bot{position:absolute;left:14px;bottom:12px;color:var(--muted);z-index:2}
+.rec{color:var(--hud)}
+.pl-line{stroke:var(--acc2);stroke-opacity:.45;stroke-width:1.5;fill:none}
+.pl-dot{fill:var(--acc2)} .pl-dot.away{fill:var(--ink);fill-opacity:.55}
+.pl-box{fill:none;stroke:var(--hud);stroke-width:1.5}
+.pl-id{font:600 10px var(--mono);fill:var(--hud)}
+.pl-trail{fill:none;stroke:var(--acc2);stroke-opacity:.35;stroke-width:2;stroke-linecap:round}
+.cam{fill:var(--acc2-soft);stroke:var(--acc2);stroke-opacity:.25;stroke-dasharray:3 4}
+.cam-lab{font:600 9px var(--mono);fill:var(--muted)}
+/* scenes */
+.scene{position:absolute;inset:0;opacity:0;transition:opacity .6s}.scene.on{opacity:1}
+.scene svg{position:absolute;inset:34px 0 30px;width:100%;height:calc(100% - 64px)}
+.domains{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.domains button,.filters button{all:unset;cursor:pointer;font:500 12px var(--mono);letter-spacing:.04em;padding:6px 11px;border:1px solid var(--line);border-radius:999px;color:var(--muted);background:var(--surface)}
+.domains button[aria-selected="true"],.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.domains button:focus-visible,.filters button:focus-visible{outline:2px solid var(--hud);outline-offset:2px}
+h1 .soft{display:block;font-size:.5em;letter-spacing:-.02em;color:var(--muted);font-weight:500;margin-top:.35em;line-height:1.1}
+/* pillars */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;grid-auto-flow:dense}
+.scene .v-lab{display:none}
+.pillar{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s}
+.pillar>button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;height:100%}
+.pillar:hover{border-color:var(--hud)}
+.pillar .art{position:relative;aspect-ratio:16/9;background:var(--surface-2);border-bottom:1px solid var(--line)}
+.pillar .art .viz{position:absolute;inset:0;width:100%;height:100%}
+.pillar .pm{padding:18px 20px 20px;display:grid;gap:6px;flex:1;align-content:start}
+.pillar .v{font-size:40px;font-weight:700;letter-spacing:-.03em;line-height:1;color:var(--ink)}
+.pillar .v small{font:600 11px var(--mono);color:var(--muted);letter-spacing:.06em;margin-left:6px;vertical-align:middle;text-transform:uppercase}
+.pillar .ctx{font-size:13px;color:var(--ink);opacity:.8;margin:0 0 4px}
+.pillar h3{margin:6px 0 0;font-size:20px;letter-spacing:-.01em;line-height:1.15}
+.pillar p{margin:0;color:var(--muted);font-size:14px}
+.pillar .open{margin-top:auto;padding-top:10px;font-size:13px;font-weight:500;color:var(--acc2)}
+.pillar .proof{display:none}
+.pillar.x{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);border-color:var(--hud)}
+.pillar.x>button{border-right:1px solid var(--line)}
+.pillar.x .open{display:none}
+.pillar.x .proof{display:block;padding:22px 24px 20px}
+.proof .ml{font-size:14px;color:var(--muted);margin:0 0 12px}
+.proof button.pr{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:120px 1fr auto;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line);font-size:14px;color:var(--ink)}
+.proof .pr:hover b{text-decoration:underline;text-decoration-color:var(--hud)}
+.proof .pr .org{font:600 11px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.proof .pr i{font-style:normal;color:var(--hud)}
+.proof .close{all:unset;cursor:pointer;font:500 13px var(--sans);color:var(--muted);margin-top:12px;display:inline-block}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.card .doms{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.card .doms span{font:500 10px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 7px}
+.card.dim{display:none}
+/* --- scoreboard --- */
+/* --- sections --- */
+section{padding:88px 0 0}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:28px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(28px,3.6vw,44px);letter-spacing:-.03em;margin:6px 0 0;line-height:1.05}
+.sec-head p{margin:0;max-width:30em;color:var(--muted)}
+.kicker{color:var(--acc2)}
+.card{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);transition:transform .2s,border-color .2s}
+.card:hover,.card:focus-visible{transform:translateY(-3px);border-color:var(--hud)}
+.card .art{position:relative;background:var(--surface-2);flex:1;min-height:150px;overflow:hidden}
+.card .art .viz{position:absolute;inset:0;width:100%;height:100%}
+.card .meta{padding:18px 20px 20px;display:grid;gap:6px}
+.card .metric{position:absolute;left:14px;top:14px;background:var(--hud);color:var(--hud-ink);font:700 15px var(--mono);padding:4px 8px;z-index:1}
+.card h3{margin:0;font-size:20px;letter-spacing:-.01em}
+.card .hook{color:var(--muted);font-size:15px;margin:0}
+.card .open{margin-top:6px;color:var(--ink);font-size:13px;font-weight:500;display:flex;gap:6px;align-items:center}
+.card .open i{font-style:normal;transition:transform .2s} .card:hover .open i{transform:translateX(4px)}
+/* viz colours */
+.viz .v-line{stroke:var(--acc2);stroke-opacity:.55;stroke-width:1.5}
+.viz .v-edge{stroke:var(--hud);stroke-width:1.5;stroke-dasharray:4 4}
+.viz .v-box{fill:none;stroke:var(--hud);stroke-width:1.5}
+.viz .v-acc{fill:var(--hud)} .viz .v-ghost{fill:var(--ghost)}
+.viz .v-tile{fill:var(--acc2-soft);stroke:var(--acc2);stroke-opacity:.35}
+.viz .v-lab{font:600 9px var(--mono);fill:var(--muted)}
+.viz .v-hot{fill:var(--hud);opacity:.18}
+.viz .v-big{font:700 13px var(--mono);fill:var(--hud-ink)}
+/* archive reel */
+.reel-head{display:flex;justify-content:space-between;align-items:center;margin:40px 0 14px;gap:12px}
+.reel-nav{display:none;gap:8px}
+.reel{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3*16px)/3.35);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;scrollbar-width:thin}
+.reel .card{scroll-snap-align:start}
+.reel .card .art{min-height:150px;flex:none;aspect-ratio:16/9}
+/* career track */
+.track{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-top:2px dashed var(--acc2);margin-top:40px}
+.stop{position:relative;padding:28px 18px 0 0}
+.stop::before{content:"";position:absolute;top:-9px;left:0;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--acc2)}
+.stop.now::before{background:var(--hud);border-color:var(--hud)}
+.stop details summary{list-style:none;cursor:pointer}
+.stop details summary::-webkit-details-marker{display:none}
+.stop .when{color:var(--muted)}
+.stop h3{margin:6px 0 2px;font-size:20px;letter-spacing:-.01em}
+.stop .ttl{font-size:14px;color:var(--muted)}
+.stop .more{display:inline-block;margin-top:10px;font-size:13px;color:var(--acc2);font-weight:500}
+.stop details[open] .more{display:none}
+.stop .body{margin-top:12px;font-size:14px;animation:fade .3s}
+@keyframes fade{from{opacity:0;transform:translateY(-4px)}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font:500 12px var(--mono);border:1px solid var(--line);padding:3px 8px;border-radius:999px;color:var(--muted);background:var(--surface)}
+.linkbtn{all:unset;cursor:pointer;color:var(--ink);text-decoration:underline;text-decoration-color:var(--hud);text-underline-offset:3px;font-size:14px;display:block;margin-top:6px}
+/* heatmap */
+.heat-wrap{display:grid;grid-template-columns:1fr 280px;gap:32px;align-items:start}
+.heat{width:100%;border-collapse:separate;border-spacing:4px;font-size:14px}
+.heat th{font:600 11px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);text-align:center;padding:0 0 6px;font-weight:600}
+.heat th.g{text-align:left;color:var(--acc2);padding-top:14px}
+.heat td.n{padding-right:12px;white-space:nowrap;width:34%}
+.heat td.c{height:30px;border-radius:4px;background:var(--surface-2);min-width:44px}
+.heat td.c[data-l="1"]{background:color-mix(in srgb,var(--acc2) 28%,var(--surface-2))}
+.heat td.c[data-l="2"]{background:color-mix(in srgb,var(--acc2) 60%,var(--surface-2))}
+.heat td.c[data-l="3"]{background:var(--acc2)}
+.legend{display:flex;gap:6px;align-items:center;color:var(--muted);font-size:12px;margin-top:10px}
+.legend i{width:18px;height:12px;border-radius:2px;display:inline-block;background:var(--surface-2)}
+.aside{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.aside h4{margin:0 0 8px;font-size:15px}
+.aside ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px} .aside li{margin:6px 0}
+/* about */
+.off{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.off .tile{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px}
+.off .big{font-size:24px;letter-spacing:-.02em;line-height:1.2;margin:10px 0 0}
+.oss a{display:flex;justify-content:space-between;gap:10px;text-decoration:none;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.oss a:last-child{border:0} .oss a span{color:var(--muted);text-align:right}
+footer{margin-top:96px;border-top:1px solid var(--line);padding:56px 0 40px}
+.contact{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.contact h2{font-size:clamp(32px,5vw,60px);margin:8px 0 0;letter-spacing:-.035em;line-height:1}
+.contact a.mail{font-size:clamp(18px,2.4vw,26px);text-decoration:none;border-bottom:2px solid var(--hud)}
+/* drawer */
+dialog{border:0;padding:0;margin:0 0 0 auto;height:100dvh;max-height:none;width:min(640px,100vw);background:var(--bg);color:var(--ink);border-left:1px solid var(--line)}
+dialog[open]{animation:slide .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes slide{from{transform:translateX(40px);opacity:0}}
+dialog::backdrop{background:rgba(5,10,8,.55);backdrop-filter:blur(3px)}
+.dr{padding:28px 32px 48px;overflow:auto;height:100%}
+.dr-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.dr .art{position:relative;aspect-ratio:16/9;border-radius:12px;background:var(--surface-2);overflow:hidden;border:1px solid var(--line)}
+.dr .art .viz{position:absolute;inset:0;width:100%;height:100%}
+.dr h3{font-size:32px;letter-spacing:-.03em;margin:22px 0 4px;line-height:1.05}
+.dr .big{display:flex;gap:14px;align-items:baseline;margin:18px 0;padding:16px 0;border-block:1px solid var(--line)}
+.dr .big b{font-size:44px;letter-spacing:-.03em;line-height:1}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:14px 0 6px}
+.flow span{font:500 12px var(--mono);background:var(--surface);border:1px solid var(--line);padding:7px 10px;border-radius:6px}
+.flow span:last-child{border-color:var(--hud);color:var(--ink)}
+.flow i{font-style:normal;color:var(--hud);font-family:var(--mono)}
+.dr ul{padding-left:18px} .dr li{margin:8px 0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/* responsive */
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr;gap:32px;padding-top:40px}
+  .reel{grid-auto-columns:calc((100% - 16px)/2.2)}
+  .pillars{grid-template-columns:1fr} .pillar>button{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)} .pillar .art{aspect-ratio:auto;min-height:200px;border-bottom:0;border-right:1px solid var(--line)} .pillar.x>button{display:flex}  .pillar.x .art{aspect-ratio:16/9;border-right:0;border-bottom:1px solid var(--line)}
+  .heat-wrap{grid-template-columns:1fr}
+  .off{grid-template-columns:1fr}
+  .track{grid-template-columns:1fr;border-top:0;border-left:2px dashed var(--acc2);margin-left:7px}
+  .stop{padding:0 0 28px 26px} .stop::before{top:4px;left:-8px}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  nav.links{display:none} .top .resume-btn{display:none}
+  .top .wrap{justify-content:space-between}
+  .reel{grid-auto-columns:82%}
+  .pillars{grid-template-columns:1fr} .pillar>button{display:flex} .pillar .art{aspect-ratio:16/9;min-height:0;border-right:0;border-bottom:1px solid var(--line)} .pillar.x{grid-template-columns:1fr} .pillar.x>button{border-right:0;border-bottom:1px solid var(--line)}
+  .proof button.pr{grid-template-columns:1fr auto;gap:4px 10px} .proof .pr .org{grid-column:1/-1}
+  .domains button{padding:5px 9px;font-size:11px}
+  .lede{font-size:17px} .bbox{margin-top:.55em}
+  section{padding-top:64px}
+  .heat{font-size:12px;border-spacing:3px} .heat td.c{min-width:0;height:24px} .heat td.n{white-space:normal;padding-right:6px}
+  .dr{padding:20px 18px 40px} .dr h3{font-size:26px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#top" aria-label="Praneet Bomma, home"><b>PB</b><span>#09</span></a>
+  <nav class="links" aria-label="Sections"><a href="#what">Capabilities</a><a href="#work">Work</a><a href="#career">Career</a><a href="#skills">Skills</a><a href="#off">About</a></nav>
+  <div style="display:flex;gap:10px;align-items:center">
+    <button class="icon-btn" id="theme" aria-label="Toggle dark mode">
+      <svg class="theme-light-only" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="theme-dark-only" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+    <a class="btn resume-btn" href="Praneet.pdf">Résumé</a>
+  </div>
+</div></header>
+
+<main id="top" class="wrap">
+  <div class="hero">
+    <div>
+      <div class="who"><span class="det"><img src="assets/avatar-headphones.png" alt="Illustrated avatar of Praneet wearing headphones" width="62" height="82"><span class="det-tag">person · 0.99</span></span><div class="eyebrow mono" style="margin:0"><span class="dot"></span>ML / Computer Vision Engineer · London</div></div>
+      <h1>I make machines <span class="bbox"><span class="tag">praneet · ml_engineer · conf 0.99</span>see.</span><br><span class="soft">From research paper to live product.</span></h1>
+      <p class="lede">I'm <strong>Praneet Bomma</strong>, a machine learning engineer at Hudl in London. I build computer vision systems and make them run fast. Since 2019 I have shipped them for live video, robotics, drones, defence and documents.</p>
+      <div class="ctas"><a class="btn" href="#what">What I do ↓</a><a class="btn ghost" href="mailto:praneetbomma@gmail.com">Say hello</a></div>
+    </div>
+    <div>
+      <div class="feed" aria-label="Animated illustration cycling through domains Praneet has built vision systems for: robotics, multi-camera tracking, drones, defence simulation, documents">
+        <div class="hud-top mono"><span><span class="rec">●</span> <span id="feedlab">LIVE · ROBOTICS · LIDAR 20 FPS</span></span><span id="clock">00:00</span></div>
+        <div class="scene on" data-lab="LIVE · ROBOTICS · LIDAR 20 FPS" data-bot="occupancy grid · planned path · no GPS" id="sc-lidar"></div>
+        <div class="scene" data-lab="LIVE · MULTI-CAM · CROSS-VIEW TRACKING" data-bot="every person · 1 global ID"><svg id="mcam" viewBox="0 0 440 300" preserveAspectRatio="xMidYMid meet"></svg></div>
+        <div class="scene" data-lab="LIVE · DRONES · JETSON FP16" data-bot="uav detection + tracking at the edge" id="sc-uav"></div>
+        <div class="scene" data-lab="LIVE · DEFENCE SIM · 3D RECON" data-bot="gaussian splats from drone footage" id="sc-splat"></div>
+        <div class="scene" data-lab="LIVE · DOCUMENTS · TABLE SEG" data-bot="rows · columns · entities: 70% → 90%+" id="sc-doc"></div>
+        <div class="hud-bot mono" id="feedbot">occupancy grid · planned path · no GPS</div>
+      </div>
+      <div class="domains" role="tablist" aria-label="Domains">
+        <button role="tab" aria-selected="true" data-scene="0">Robotics</button><button role="tab" aria-selected="false" data-scene="1">Multi-camera</button><button role="tab" aria-selected="false" data-scene="2">Drones</button><button role="tab" aria-selected="false" data-scene="3">Defence</button><button role="tab" aria-selected="false" data-scene="4">Documents</button>
+      </div>
+    </div>
+  </div>
+
+  <section id="what" style="padding-top:40px">
+    <div class="sec-head">
+      <div><div class="kicker mono">01 · What I do</div><h2>What I do</h2></div>
+      <p>Tap one to see the proof. Each links to projects at different companies.</p>
+    </div>
+    <div class="pillars" id="pillars"></div>
+  </section>
+
+  <section id="work">
+    <div class="sec-head">
+      <div><div class="kicker mono">02 · The evidence</div><h2>Systems I've built.</h2></div>
+      <p>Filter by skill. Each card opens the full story: the problem, the system and the result.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filter by capability" id="filters"></div>
+    <div class="reel-head" style="margin-top:14px"><span class="mono muted" id="count" aria-live="polite"></span>
+      <div class="reel-nav" style="display:flex"><button class="icon-btn" data-reel="-1" aria-label="Previous">←</button><button class="icon-btn" data-reel="1" aria-label="Next">→</button></div></div>
+    <div class="reel" id="reel" tabindex="0" aria-label="Projects, scroll horizontally"></div>
+  </section>
+
+  <section id="career">
+    <div class="sec-head">
+      <div><div class="kicker mono">03 · Career</div><h2>Mumbai to London, 2019 to now.</h2></div>
+      <p>Tap a role to open it.</p>
+    </div>
+    <div class="track" id="track"></div>
+  </section>
+
+  <section id="skills">
+    <div class="sec-head">
+      <div><div class="kicker mono">04 · Heatmap</div><h2>Where I've spent my minutes.</h2></div>
+      <p>How much I used each skill in each role. Darker means more.</p>
+    </div>
+    <div class="heat-wrap">
+      <div style="overflow-x:auto"><table class="heat" id="heat"></table>
+        <div class="legend">less <i></i><i style="background:color-mix(in srgb,var(--acc2) 28%,var(--surface-2))"></i><i style="background:color-mix(in srgb,var(--acc2) 60%,var(--surface-2))"></i><i style="background:var(--acc2)"></i> more</div></div>
+      <div class="aside">
+        <h4>Full toolkit</h4>
+        <ul>
+          <li><b>Dev:</b> Python, C, C++, CUDA, SQL, Flask, Django, FastAPI, Redis, Kafka, ROS, Bash</li>
+          <li><b>ML/DL:</b> PyTorch, PyTorch Distributed, TensorFlow, Keras, scikit-learn</li>
+          <li><b>Deploy:</b> Docker, Kubernetes, Argo, GitHub Actions, DeepStream, GStreamer, TensorRT, Triton, ONNX, OpenVINO, AWS</li>
+          <li><b>Libraries:</b> LibTorch, OpenCV, HuggingFace, NLTK, cuDF, Pandas, NumPy</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="off">
+    <div class="sec-head"><div><div class="kicker mono">05 · Off the clock</div><h2>The human behind the models.</h2></div></div>
+    <div class="off">
+      <div class="tile"><div class="portrait"><span class="det big-det"><img src="assets/avatar-headphones.png" alt="Illustrated avatar of Praneet wearing headphones" width="150" height="198"><span class="det-tag">person · praneet · id 09</span><span class="sub-box" aria-hidden="true"><span class="det-tag">headphones · on</span></span></span></div><div class="mono muted">Before the GPUs</div><p class="big">I played cricket professionally for a short time. I'm a die-hard Manchester United fan. At work, I'm happiest when a model runs all day on real hardware.</p></div>
+      <div class="tile"><div class="mono muted">Motto, since the old site</div><p class="big">“Curiosity might have killed the cat, but it also cured polio.”</p><p class="muted" style="font-size:14px;margin:12px 0 0">MSc with Distinction, Sheffield. Outstanding Performer at Blackstraw.ai three times (Q2 and Q3 2020, Q1 2021).</p></div>
+      <div class="tile oss"><div class="mono muted" style="margin-bottom:6px">Open source</div><div id="oss"></div></div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap contact">
+  <div><div class="kicker mono">Lost track of me?</div><h2>Let's build something<br>that sees.</h2></div>
+  <div style="display:grid;gap:12px;justify-items:start">
+    <a class="mail" href="mailto:praneetbomma@gmail.com">praneetbomma@gmail.com</a>
+    <div style="display:flex;gap:16px;font-size:14px"><a href="https://github.com/Praneet9">GitHub</a><a href="https://linkedin.com/in/praneet9">LinkedIn</a><a href="Praneet.pdf">Résumé PDF</a></div>
+  </div>
+</div></footer>
+
+<dialog id="dlg" aria-labelledby="dlg-title"><div class="dr" id="dr"></div></dialog>
+
+<script>// Shared resume content (inlined into each concept at build time)
+const METRICS = [
+  { v: "5×", k: "Robot truck: LiDAR obstacle maps went from 4 to 20 updates per second", d: "C++ rewrite of occupancy grid generation on ROS (Blackstraw.ai).", p: "nav" },
+  { v: "−80%", k: "Safety monitoring: the same 40 camera feeds on a fifth of the server cost", d: "TensorRT optimisation doubled throughput, deployed on DeepStream 5 (Blackstraw.ai).", p: "hrms" },
+  { v: "12", k: "Live 4K video streams, analysed by five AI models at once", d: "C++ and CUDA streaming on Nvidia A100 servers (Deep Learning Analytics).", p: "rt" },
+  { v: "2×", k: "Tracker built from a research paper: double the tracking scores of the old trackers", d: "Graph neural network tracker, shipped in 16 pull requests (Hudl).", p: "track" }
+];
+
+// Layer 1 fields (title, hook, metric, metricLabel) use plain words.
+// Detail fields (summary, bullets, flow, stack) carry the technical names, with acronyms spelled out.
+const PROJECTS = [
+  { id: "track", lead: "Led & owned", caps: ["research", "perception", "perf"], domain: "Multi-camera video", type: "graph", org: "Hudl", year: "2025–now",
+    title: "Cross-camera tracking",
+    hook: "Tracks every person across many cameras and gives each one a single ID.",
+    metric: "2×", metricLabel: "better tracking scores than the old trackers",
+    metric2: "−52%", metric2Label: "average position error, down from 2.44 m to 1.16 m",
+    summary: "I designed and built a new tracker from scratch. It is a graph neural network (GNN) based on SUSHI, a research paper on hierarchical graph tracking. It links detections from all cameras, so each person keeps one global ID. I also own the multi-sensor video pipeline that the tracker runs in.",
+    bullets: [
+      "Led the move to production as a stack of 16 pull requests.",
+      "Wrote the C++ inference path with LibTorch and TorchScript. TensorRT cannot run dynamic graphs, so it was not an option.",
+      "Built offline and online versions. Both double the tracking metrics of the heuristic trackers.",
+      "Moved the Higher Order Tracker (HOT) to online processing, and fixed the stalls and memory failures that broke full-length recordings.",
+      "Cut duplicated re-identification (ReID) inference from 4× to 1×.",
+      "Cut positional mean absolute error (MAE) by 52%, from 2.44 m to 1.16 m, with camera calibration and projection work.",
+      "Built GStreamer elements for multi-stream sync and end-of-stream handling, an output element for a third-party data format, a command-line tool for different cameras, end-to-end tests and tracking visualisers.",
+      "Upgraded GStreamer to 1.24.12 across the organisation.",
+      "Automated prediction and evaluation on GitHub Actions. Ran hyperparameter sweeps on Kubernetes with Argo Workflows.",
+      "Now I plan the tracking improvements and the quarterly deliverables for the product."
+    ],
+    flow: ["Camera feeds", "Stream sync", "Detection + ReID (DeepStream)", "Hierarchical graph (SUSHI)", "GNN links detections", "One global ID per person"],
+    stack: ["PyTorch", "GNN", "LibTorch", "C++", "GStreamer", "DeepStream", "Kubernetes", "Argo"] },
+  { id: "rt", lead: "Led model design", caps: ["perf", "perception"], domain: "Live video", type: "grid", org: "Deep Learning Analytics", year: "2021–22",
+    title: "Live analytics on 12 video streams",
+    hook: "Runs five AI models on twelve 4K video streams at once, live.",
+    metric: "12×4K", metricLabel: "video streams processed live by 5 models",
+    metric2: "90%+", metric2Label: "accuracy score (AUC) when classifying events in the video",
+    summary: "An end-to-end, real-time video analytics pipeline. I led the design and integration of its deep learning models. The pipeline streams in C++ and CUDA on Nvidia A100 servers.",
+    bullets: [
+      "Used DeepStream, Triton and TensorRT, Nvidia's tools for video pipelines, model serving and fast inference.",
+      "Wrote LibTorch code and CUDA kernels for instance segmentation post-processing.",
+      "Improved the object detection, instance segmentation, classification and pose estimation models on 4K streams.",
+      "Built multi-view 3D pose pipelines with multiple-view geometry.",
+      "Built data ingestion and feature extraction for event classification. It reached 90%+ AUC (area under the curve) and automated hours of manual labelling.",
+      "Wrote C++ tools for real-time 3D visualisation with OpenGL, Cinder and Unreal Engine. They overlay 3D reconstructions, live tracking, skeletal pose and analytics graphics on UHD video, with the camera movement synced to the video.",
+      "Trained autoencoders and conditional GANs (generative adversarial networks) in PyTorch for floor pattern transfer. Used illumination transfer to copy light and shadow, and tested PyVista and Blender for rendering."
+    ],
+    flow: ["12 × 4K cameras", "CUDA streams", "5 models (Triton, TensorRT)", "CUDA post-processing", "3D pose + events", "3D overlay (OpenGL)"],
+    stack: ["C++", "CUDA", "DeepStream", "Triton", "TensorRT", "LibTorch", "OpenGL", "Unreal"] },
+  { id: "nav", lead: "Built", caps: ["perf", "perception", "research"], domain: "Robotics", type: "lidar", org: "Blackstraw.ai", year: "2019–21",
+    title: "Self-driving mini-truck",
+    hook: "Made a robot truck map its surroundings 5× faster, and find its way without GPS.",
+    metric: "5×", metricLabel: "faster obstacle mapping (4 → 20 frames per second)",
+    summary: "An autonomous navigation system for mini-trucks. It maps obstacles from LiDAR, detects objects and plans a path. All modules talk to each other over ROS (Robot Operating System).",
+    bullets: [
+      "Sped up occupancy grid generation from LiDAR by 5× (4 fps to 20 fps) with C++ and ROS. An occupancy grid is a map of which cells around the truck are free or blocked.",
+      "Integrated all modules with ROS inter-process communication.",
+      "Designed real-time detection and instance segmentation with Yolact++.",
+      "Tested SLAM (simultaneous localisation and mapping) for path planning.",
+      "Designed a new Neural Path Planner. Its branched architecture uses human priors to reach intermediate waypoints without GPS."
+    ],
+    flow: ["LiDAR points", "Occupancy grid (C++)", "Detection + segmentation (Yolact++)", "Neural Path Planner", "Waypoints"],
+    stack: ["C++", "ROS", "LiDAR", "Yolact++", "SLAM"] },
+  { id: "uav", lead: "Built", caps: ["perf"], domain: "Drones", type: "uav", org: "Blackstraw.ai", year: "2019–21",
+    title: "Drone detection on small devices",
+    hook: "Finds and follows drones in real time, on a small edge computer.",
+    metric: "Live", metricLabel: "real-time speed on Nvidia Jetson Nano and Xavier",
+    summary: "Detection and tracking pipelines for UAVs (unmanned aerial vehicles, or drones). They run in real time on Nvidia Jetson Nano and Xavier edge devices.",
+    bullets: [
+      "Quantised the models to half precision (FP16), so they run faster on small GPUs.",
+      "Used C++ and CUDA threading to reach real-time speed."
+    ],
+    flow: ["Camera", "Detector (FP16)", "Tracker", "C++/CUDA threads", "Jetson Nano / Xavier"],
+    stack: ["Jetson", "CUDA", "C++", "FP16"] },
+  { id: "sim", lead: "Led AI", caps: ["perception", "research"], domain: "Defence simulation", type: "splat", org: "Hadean", year: "2024–25",
+    title: "AI for training simulations",
+    hook: "Rebuilds 3D scenes from drone footage and plans training scenarios with language models.",
+    metric: "11", metricLabel: "systems packaged and deployed with Docker",
+    summary: "Hadean builds simulation software for military training. I was the main AI expert in the team. I led the AI work and shaped the direction of the AI projects.",
+    bullets: [
+      "Evaluated NeRFs (neural radiance fields) and Gaussian Splatting to re-render 3D scenes from partial ground and drone footage.",
+      "Built scenario creation and orchestration with LLMs (large language models): function calling, platoon formations, directional cues and lat-long movement.",
+      "Wrote the UI and backend in React and Flask, and demoed them to clients.",
+      "Built computer-generated forces (CGF) in C++ with EnTT, an entity-component-system library, and GDAL, a geospatial library. The CGF supports spatial reasoning and dynamic force generation.",
+      "Dockerized 11 systems and wrote Git workflows for their builds. Patched them to work with legacy versions, and deployed them with Docker Compose, health checks and failure handling.",
+      "Built a RAG (retrieval-augmented generation) system on Gemma 2 to check doctrine, in an air-gapped network. It cost 80% less than Gemini 1.5 Pro calls, with no loss in accuracy."
+    ],
+    flow: ["Ground + drone footage", "NeRF / Gaussian Splatting", "3D scene", "LLM scenario planner", "CGF in C++", "Simulation"],
+    stack: ["NeRF", "Gaussian Splatting", "LLMs", "C++", "EnTT", "GDAL", "React", "Flask", "Docker"] },
+  { id: "hrms", lead: "Built & deployed", caps: ["perf"], domain: "Video safety", type: "cams", org: "Blackstraw.ai", year: "2020",
+    title: "Safety monitoring on 40 cameras",
+    hook: "Checks 40 live camera feeds for safety rules, at a fifth of the server cost.",
+    metric: "−80%", metricLabel: "server cost",
+    summary: "A real-time risk monitoring system for live CCTV. It checks social distancing and face masks.",
+    bullets: [
+      "Refined YOLOv3 (an object detector) and DeepSORT (a multi-object tracker).",
+      "Improved face-mask detection by changing the colour mode of the training data.",
+      "Optimised the models with TensorRT for 2× throughput.",
+      "Deployed the system on DeepStream 5 for 40 cameras. This cut server cost by 80%.",
+      "Built CI/CD with Docker and Jenkins on AWS."
+    ],
+    flow: ["40 camera feeds", "YOLOv3 (TensorRT)", "DeepSORT tracking", "Risk checks"],
+    stack: ["YOLOv3", "DeepSORT", "TensorRT", "DeepStream 5", "AWS"] },
+  { id: "docs", lead: "Built", caps: ["perception"], domain: "Documents", type: "table", org: "Blackstraw.ai", year: "2019–21",
+    title: "Reading invoices and receipts",
+    hook: "Finds the tables in scanned documents and pulls out the right fields.",
+    metric: "90%+", metricLabel: "extraction accuracy (up from 70%)",
+    summary: "Table, row and column segmentation for invoices and receipts, with rules that pick out each field.",
+    bullets: [
+      "Segmented rows, columns and tables with Mask R-CNN, an instance segmentation model.",
+      "Added spatial and representation rules for entity extraction. Accuracy rose from 70% to over 90%."
+    ],
+    flow: ["Scanned invoice", "Rows + columns (Mask R-CNN)", "Spatial rules", "Fields"],
+    stack: ["Mask R-CNN", "PyTorch"] },
+  { id: "mafat", lead: "Competed", caps: ["research"], domain: "Radar", type: "radar", org: "Competition", year: "2020",
+    title: "Radar challenge: human or animal?",
+    hook: "Tells people from animals using only radar signals. Ranked 23rd in the world.",
+    metric: "#23", metricLabel: "global rank on the public leaderboard",
+    metric2: "0.9028", metric2Label: "ROC AUC (accuracy score)",
+    summary: "A data science competition run by the Israeli Ministry of Defense and its Directorate of Defense Research & Development (DDR&D). The task: classify radar signal segments as human or animal.",
+    bullets: [
+      "Built a CRNN (convolutional recurrent neural network) from scratch.",
+      "Handled the class imbalance with Focal Loss and hyperparameter tuning.",
+      "Used an ensemble that picks the better score of two strong models. Also explored transformers to lift the score."
+    ],
+    flow: ["Radar segment", "CRNN", "Focal Loss", "Ensemble", "Human / animal"],
+    stack: ["PyTorch", "CRNN", "Focal Loss"], link: "https://github.com/Praneet9/mafat-radar-challenge-seekers" }
+];
+
+// Capability pillars: layer 1. Each has a proof metric and evidence across companies and domains.
+const PILLARS = [
+  { id: "perception", n: "01", title: "Computer vision and 3D", short: "Vision & 3D",
+    line: "Turns camera and sensor data into where things are, in 3D.",
+    metric: "2.4 → 1.2 m", metricLabel: "Multi-camera tracking: average error in each person's position, down from 2.44 m to 1.16 m",
+    proof: [["track", "Calibrated cameras and projected people into 3D space"], ["rt", "Built 3D pose from several camera views"],
+      ["nav", "Built obstacle maps from LiDAR for a self-driving truck"], ["sim", "Tested 3D scene rebuilding from drone footage"], ["docs", "Found tables in scanned invoices (accuracy 70% → 90%+)"]] },
+  { id: "perf", n: "02", title: "Speed and scale", short: "Speed",
+    line: "Makes AI models run in real time, on big servers and on small devices.",
+    metric: "5×", metricLabel: "Robot truck: LiDAR obstacle maps went from 4 to 20 updates per second",
+    proof: [["nav", "Obstacle mapping 5× faster (4 → 20 fps)"], ["rt", "Five models on twelve 4K streams, live"], ["hrms", "2× throughput and 80% lower server cost"],
+      ["track", "Duplicate re-identification work cut from 4× to 1×"], ["uav", "Drone tracking in real time on Jetson devices"]] },
+  { id: "research", n: "03", title: "Research to product", short: "Research",
+    line: "Reads the paper, builds the model, and puts it in front of users.",
+    metric: "2×", metricLabel: "Tracker built from a research paper: double the old tracking scores, shipped in 16 pull requests",
+    proof: [["track", "Turned the SUSHI paper into a production tracker"], ["track", "Set up automatic evaluation and tuning runs"],
+      ["nav", "Designed a path planner that works without GPS"], ["mafat", "Built a radar classifier from scratch (23rd in the world)"]] }
+];
+const CAP_LABEL = Object.fromEntries(PILLARS.map(p => [p.id, p.short]));
+
+// Concept visuals for each pillar
+function pillarViz(id) {
+  id = ({ perception: "spatial", perf: "realtime" })[id] || id;
+  const o = [`<svg viewBox="0 0 320 180" class="viz" aria-hidden="true" preserveAspectRatio="xMidYMid meet">`];
+  const dash = `<animate attributeName="stroke-dashoffset" from="0" to="-16" dur="1s" repeatCount="indefinite"/>`;
+  if (id === "research") {
+    o.push(`<rect x="18" y="34" width="70" height="96" rx="3" class="v-tile"/>`);
+    for (let i = 0; i < 7; i++) o.push(`<line x1="28" y1="${50 + i * 10}" x2="${i % 3 === 2 ? 60 : 78}" y2="${50 + i * 10}" class="v-line" style="stroke-opacity:.5"/>`);
+    o.push(`<text x="28" y="124" class="v-lab">arXiv</text><path d="M92 82 L 116 82" class="v-edge">${dash}</path>`);
+    const N = [[140, 50], [140, 82], [140, 114], [180, 66], [180, 98], [214, 82]];
+    [[0,3],[1,3],[1,4],[2,4],[3,5],[4,5],[0,4]].forEach(([a,b]) => o.push(`<line x1="${N[a][0]}" y1="${N[a][1]}" x2="${N[b][0]}" y2="${N[b][1]}" class="v-line"/>`));
+    N.forEach(([x, y], i) => o.push(`<circle cx="${x}" cy="${y}" r="${i === 5 ? 8 : 6}" class="${i === 5 ? "v-acc" : "v-ghost"}"/>`));
+    o.push(`<path d="M224 82 L 246 82" class="v-edge">${dash}</path><rect x="250" y="56" width="52" height="52" rx="4" class="v-box"/><rect x="262" y="68" width="28" height="28" class="v-acc"/>`);
+    for (let i = 0; i < 4; i++) o.push(`<line x1="${258 + i * 12}" y1="50" x2="${258 + i * 12}" y2="56" class="v-line"/><line x1="${258 + i * 12}" y1="108" x2="${258 + i * 12}" y2="114" class="v-line"/>`);
+    o.push(`<text x="20" y="160" class="v-lab">PAPER → ARCHITECTURE → PRODUCTION C++</text>`);
+  } else if (id === "realtime") {
+    for (let i = 0; i < 12; i++) { const y = 18 + i * 12;
+      o.push(`<line x1="16" y1="${y}" x2="304" y2="${y}" class="v-line" style="stroke-opacity:.18"/>`);
+      o.push(`<rect y="${y - 3}" width="14" height="6" rx="2" class="v-acc"><animate attributeName="x" from="10" to="300" dur="${1.6 + (i % 4) * .25}s" begin="${(i * .17).toFixed(2)}s" repeatCount="indefinite"/></rect>`); }
+    o.push(`<rect x="140" y="8" width="40" height="150" rx="5" class="v-box"/><text x="146" y="172" class="v-lab">GPU</text><text x="16" y="172" class="v-lab">12 × 4K IN</text><text x="236" y="172" class="v-lab">REAL TIME OUT</text>`);
+  } else if (id === "spatial") {
+    for (let i = 0; i <= 8; i++) { const t = i / 8; o.push(`<line x1="${100 + 120 * t}" y1="70" x2="${10 + 300 * t}" y2="170" class="v-line" style="stroke-opacity:.35"/>`); }
+    for (let i = 0; i <= 5; i++) { const t = i / 5, y = 70 + 100 * t * t; o.push(`<line x1="${100 - 90 * (y - 70) / 100}" y1="${y}" x2="${220 + 90 * (y - 70) / 100}" y2="${y}" class="v-line" style="stroke-opacity:.35"/>`); }
+    const C = [[30, 30], [160, 14], [290, 30]];
+    C.forEach(([x, y]) => o.push(`<rect x="${x - 10}" y="${y - 7}" width="20" height="14" rx="2" class="v-acc"/><line x1="${x}" y1="${y}" x2="170" y2="122" class="v-edge">${dash}</line>`));
+    o.push(`<circle cx="170" cy="122" r="6" class="v-acc"/><circle cx="170" cy="122" r="6" class="v-box"><animate attributeName="r" values="6;18" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="1.6s" repeatCount="indefinite"/></circle><text x="180" y="140" class="v-lab">x, y in world space</text>`);
+  } else if (id === "stack") {
+    const L = ["CI · ARGO · K8S", "DOCKER", "GSTREAMER · DEEPSTREAM", "C++ · CUDA · LIBTORCH", "PYTORCH MODEL"];
+    L.forEach((l, i) => { const y = 14 + i * 31; o.push(`<rect x="${40 + i * 6}" y="${y}" width="${240 - i * 12}" height="24" rx="4" class="v-tile"/><text x="${52 + i * 6}" y="${y + 16}" class="v-lab">${l}</text>`); });
+    o.push(`<circle cx="264" r="6" class="v-acc"><animate attributeName="cy" values="152;26;152" dur="3.2s" repeatCount="indefinite"/></circle><line x1="264" y1="26" x2="264" y2="152" class="v-edge">${dash}</line>`);
+  }
+  o.push("</svg>"); return o.join("");
+}
+
+const ROLES = [
+  { org: "Hudl", title: "Machine Learning Engineer II", when: "Jul 2025 – now", where: "London",
+    line: "Hudl makes video analysis tools for sport. I work on multi-camera tracking: the tracker, the video pipeline, camera calibration and the evaluation tools.",
+    tags: ["Tracking", "Video pipelines", "Calibration"], proj: ["track"] },
+  { org: "Hadean", title: "Research Engineer", when: "Apr 2024 – Jun 2025", where: "London",
+    line: "I was the team's main AI expert, on simulation software for military training.",
+    tags: ["3D scenes", "LLMs", "C++"], proj: ["sim"] },
+  { org: "University of Sheffield", title: "MSc Autonomous and Intelligent Systems", when: "2022 – 2023", where: "Sheffield",
+    line: "Graduated with Distinction.", tags: ["Distinction"], proj: [] },
+  { org: "Deep Learning Analytics", title: "Machine Learning Engineer", when: "Aug 2021 – Sep 2022", where: "Remote (Canada)",
+    line: "Live analytics on twelve 4K video streams, 3D pose and live 3D graphics.", tags: ["Real time", "GPUs", "3D pose"], proj: ["rt"] },
+  { org: "Blackstraw.ai", title: "Data Scientist / ML Engineer", when: "Sep 2019 – Aug 2021", where: "Mumbai",
+    line: "Self-driving, drones, video safety and document AI. Named Outstanding Performer in Q2 and Q3 2020, and Q1 2021.", tags: ["Edge AI", "Robotics", "Video"],
+    proj: ["nav", "uav", "hrms", "docs"] }
+];
+
+const SKILLS = [
+  { g: "Vision & tracking", s: ["Multi-object tracking", "Detection / segmentation", "Pose & multi-view geometry", "Camera calibration"] },
+  { g: "Real-time & GPU", s: ["CUDA", "TensorRT / Triton", "DeepStream / GStreamer", "LibTorch / ONNX"] },
+  { g: "Modelling", s: ["PyTorch", "GNNs", "LLMs & RAG", "GANs / AutoEncoders"] },
+  { g: "Systems", s: ["C++", "Python", "ROS", "Docker / K8s / Argo"] }
+];
+// ===================== SKILL DEPTH: OWNER, PLEASE CHECK =====================
+// These values are ESTIMATES from the resume bullets, not facts from it.
+// Depth per role: 0 = not used, 1 = used, 2 = regular, 3 = core.
+// Columns: Blackstraw, DLA (Deep Learning Analytics), Hadean, Hudl.
+// Used by the skill charts (A heatmap, B radar, C and D treemap). Edit here only.
+const HEAT_COLS = ["Blackstraw", "DLA", "Hadean", "Hudl"];
+const HEAT = {
+  "Multi-object tracking": [2,2,0,3], "Detection / segmentation": [3,3,1,2], "Pose & multi-view geometry": [0,3,1,2], "Camera calibration": [0,2,0,3],
+  "CUDA": [2,3,0,1], "TensorRT / Triton": [3,3,0,1], "DeepStream / GStreamer": [2,3,0,3], "LibTorch / ONNX": [1,3,0,3],
+  "PyTorch": [3,3,2,3], "GNNs": [0,0,0,3], "LLMs & RAG": [0,0,3,0], "GANs / AutoEncoders": [0,2,1,0],
+  "C++": [2,3,3,3], "Python": [3,3,3,3], "ROS": [3,0,0,0], "Docker / K8s / Argo": [2,1,3,3]
+};
+// ================== END SKILL DEPTH ==================
+
+// Which projects used each skill (from the resume). Used by concept D to link skills to projects.
+const SKILL_PROJECTS = {
+  "Multi-object tracking": ["track", "hrms", "uav"], "Detection / segmentation": ["rt", "hrms", "nav", "uav", "docs"], "Pose & multi-view geometry": ["rt", "track"], "Camera calibration": ["track", "rt"],
+  "CUDA": ["rt", "uav"], "TensorRT / Triton": ["rt", "hrms"], "DeepStream / GStreamer": ["track", "rt", "hrms"], "LibTorch / ONNX": ["track", "rt"],
+  "PyTorch": ["track", "rt", "mafat"], "GNNs": ["track"], "LLMs & RAG": ["sim"], "GANs / AutoEncoders": ["rt"],
+  "C++": ["track", "rt", "nav", "uav", "sim"], "Python": ["track", "rt", "sim", "docs", "mafat"], "ROS": ["nav"], "Docker / K8s / Argo": ["track", "sim", "hrms"]
+};
+// =============================================================================
+
+const OSS = [
+  { n: "pufferfish-software", d: "Core deployment contributor, open-source low-cost ventilator", u: "https://github.com/pez-globo/pufferfish-software" },
+  { n: "kornia", d: "Feature for the differentiable CV library for PyTorch", u: "https://github.com/kornia/kornia" },
+  { n: "unifyai/ivy", d: "Two features for the ML framework", u: "https://github.com/unifyai/ivy" },
+  { n: "tensorrt_demos", d: "Fixed the YOLOv3 TensorRT conversion bug", u: "https://github.com/jkjung-avt/tensorrt_demos" }
+];
+
+// Procedural, animated project visuals (SVG + SMIL). Colours come from CSS classes:
+// v-line, v-edge, v-box, v-acc, v-ghost, v-tile, v-lab, v-big, v-hot
+function viz(type, seed = 1) {
+  let r = seed * 9301 + 49297; const rnd = () => ((r = (r * 9301 + 49297) % 233280) / 233280);
+  const W = 320, H = 200, o = [`<svg viewBox="0 0 ${W} ${H}" class="viz" aria-hidden="true" preserveAspectRatio="xMidYMid meet">`];
+  const dash = (d = "-16") => `<animate attributeName="stroke-dashoffset" from="0" to="${d}" dur="1s" repeatCount="indefinite"/>`;
+  if (type === "graph") {
+    // four camera views -> hierarchical graph -> one global ID on a top-down floor map
+    const cams = [[18, 18], [18, 62], [18, 106], [18, 150]];
+    cams.forEach(([x, y], i) => {
+      const bx = x + 12 + i * 9;
+      o.push(`<rect x="${x}" y="${y}" width="58" height="36" rx="3" class="v-tile"/><text x="${x + 3}" y="${y + 9}" class="v-lab">CAM ${i + 1}</text>
+      <rect x="${bx}" y="${y + 12}" width="10" height="18" class="v-box"><animate attributeName="x" values="${bx};${bx + 8};${bx}" dur="${3 + i * .4}s" repeatCount="indefinite"/></rect>
+      <path d="M${x + 58} ${y + 18} C 110 ${y + 18}, 110 ${i < 2 ? 60 : 140}, 130 ${i < 2 ? 60 : 140}" class="v-edge" fill="none">${dash()}</path>`);
+    });
+    o.push(`<circle cx="134" cy="60" r="7" class="v-ghost"/><circle cx="134" cy="140" r="7" class="v-ghost"/>
+      <path d="M141 60 C 160 60, 160 100, 176 100 M141 140 C 160 140, 160 100, 176 100" class="v-edge" fill="none">${dash()}</path>
+      <circle cx="188" cy="100" r="13" class="v-acc"/><circle cx="188" cy="100" r="13" class="v-box"><animate attributeName="r" values="13;24" dur="1.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="1.8s" repeatCount="indefinite"/></circle>
+      <text x="188" y="104" text-anchor="middle" class="v-big">09</text>
+      <line x1="201" y1="100" x2="216" y2="100" class="v-edge"/>
+      <rect x="218" y="40" width="94" height="120" rx="3" class="v-tile"/>`);
+    for (let gx = 0; gx < 6; gx++) for (let gy = 0; gy < 8; gy++) o.push(`<circle cx="${228 + gx * 15}" cy="${50 + gy * 14.5}" r=".9" class="v-ghost" style="fill-opacity:.6"/>`);
+    for (let i = 0; i < 7; i++) o.push(`<circle cx="${228 + rnd() * 74}" cy="${50 + rnd() * 100}" r="3" class="v-ghost"/>`);
+    o.push(`<circle r="4.5" class="v-acc"><animateMotion dur="7s" repeatCount="indefinite" path="M240 130 C 260 110, 280 120, 290 80 S 250 60, 240 130"/></circle><text x="222" y="172" class="v-lab">1 ID · ALL CAMS</text>`);
+  } else if (type === "grid") {
+    // 12 x 4K tiles flowing through 5 model stages
+    for (let i = 0; i < 12; i++) { const x = 14 + (i % 3) * 46, y = 14 + Math.floor(i / 3) * 44, bx = x + 8 + rnd() * 20;
+      o.push(`<rect x="${x}" y="${y}" width="40" height="38" rx="2" class="v-tile"/><rect x="${bx}" y="${y + 8 + rnd() * 6}" width="7" height="13" class="v-box"/><text x="${x + 3}" y="${y + 35}" class="v-lab" style="font-size:7px">4K·${String(i + 1).padStart(2, "0")}</text>`); }
+    ["DETECT", "SEGMENT", "ATTRIBS", "POSE", "EVENTS"].forEach((m, i) => { const y = 16 + i * 35;
+      o.push(`<path d="M152 ${30 + Math.min(i, 3) * 44} C 175 ${30 + Math.min(i, 3) * 44}, 175 ${y + 13}, 196 ${y + 13}" class="v-edge" fill="none">${dash()}</path>
+      <rect x="196" y="${y}" width="76" height="26" rx="4" class="v-tile"/><text x="204" y="${y + 17}" class="v-lab">${m}</text>
+      <rect x="196" y="${y}" width="0" height="26" rx="4" class="v-hot"><animate attributeName="width" values="0;76;0" dur="2.4s" begin="${i * .3}s" repeatCount="indefinite"/></rect>`); });
+    o.push(`<path d="M272 100 L298 100" class="v-edge">${dash()}</path><g transform="translate(300 100)"><polygon points="-6,-18 10,-10 10,10 -6,18" class="v-acc"/></g><text x="196" y="194" class="v-lab">A100 · TRITON · TENSORRT</text>`);
+  } else if (type === "lidar") {
+    // occupancy grid + rotating LiDAR sweep + planned path to waypoint
+    const cx = 92, cy = 150;
+    for (let i = 0; i < 21; i++) for (let j = 0; j < 13; j++) { const x = 8 + i * 15, y = 4 + j * 15;
+      const occ = (rnd() > .86) || (i > 12 && i < 15 && j > 3 && j < 9) || (j < 2 && i < 8);
+      o.push(`<rect x="${x}" y="${y}" width="13" height="13" rx="1.5" class="${occ ? "v-box" : "v-tile"}" ${occ ? "" : `opacity="${(.25 + rnd() * .5).toFixed(2)}"`}/>`); }
+    o.push(`<g><path d="M${cx} ${cy} L ${cx + 150} ${cy - 40} A 155 155 0 0 0 ${cx + 120} ${cy - 100} Z" class="v-hot"/><animateTransform attributeName="transform" type="rotate" from="0 ${cx} ${cy}" to="360 ${cx} ${cy}" dur="4s" repeatCount="indefinite"/></g>
+      <path d="M${cx} ${cy} C 130 120, 160 150, 180 110 S 250 40, 288 34" class="v-edge" fill="none" stroke-width="2.5">${dash()}</path>
+      <rect x="${cx - 8}" y="${cy - 5}" width="16" height="11" rx="2" class="v-acc"/>
+      <g transform="translate(288 34)"><line x1="0" y1="0" x2="0" y2="-16" class="v-line" style="stroke-opacity:1"/><polygon points="0,-16 11,-12 0,-8" class="v-acc"/></g>
+      <text x="12" y="194" class="v-lab">LIDAR · 20 FPS · NO GPS</text>`);
+  } else if (type === "uav") {
+    o.push(`<rect x="12" y="12" width="296" height="176" rx="6" class="v-tile"/>`);
+    for (let i = 0; i < 5; i++) o.push(`<line x1="12" y1="${40 + i * 32}" x2="308" y2="${40 + i * 32}" class="v-line" style="stroke-opacity:.12"/>`);
+    o.push(`<g><g><line x1="-16" y1="-9" x2="16" y2="9" class="v-line" style="stroke-opacity:1"/><line x1="-16" y1="9" x2="16" y2="-9" class="v-line" style="stroke-opacity:1"/>
+      ${[[-16,-9],[16,9],[-16,9],[16,-9]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="8" ry="2.5" class="v-acc"/>`).join("")}
+      <rect x="-30" y="-24" width="60" height="48" class="v-box"/><text x="-30" y="-29" class="v-lab">UAV 0.97 · ID 3</text></g>
+      <animateMotion dur="9s" repeatCount="indefinite" path="M90 110 C 140 50, 220 60, 240 100 S 160 160, 90 110"/></g>
+      <path d="M90 110 C 140 50, 220 60, 240 100 S 160 160, 90 110" class="v-edge" fill="none" opacity=".5"/>
+      <text x="20" y="180" class="v-lab">JETSON XAVIER · FP16 · REAL TIME</text>`);
+  } else if (type === "splat") {
+    for (let i = 0; i < 46; i++) { const x = 30 + rnd() * 260, y = 90 + rnd() * 90 - (x > 120 && x < 210 ? 50 * rnd() : 0);
+      o.push(`<ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="${(6 + rnd() * 16).toFixed(0)}" ry="${(4 + rnd() * 9).toFixed(0)}" class="v-acc" opacity="${(.08 + rnd() * .3).toFixed(2)}" transform="rotate(${(rnd() * 60 - 30).toFixed(0)} ${x.toFixed(0)} ${y.toFixed(0)})"/>`); }
+    o.push(`<g><polygon points="0,0 -46,70 46,70" class="v-hot"/><rect x="-14" y="-8" width="28" height="10" rx="3" class="v-acc"/><animateTransform attributeName="transform" type="translate" values="80 20;240 26;80 20" dur="8s" repeatCount="indefinite"/></g>
+      <text x="14" y="192" class="v-lab">GAUSSIAN SPLATS · DRONE VIEW</text>`);
+  } else if (type === "cams") {
+    for (let i = 0; i < 40; i++) { const x = 12 + (i % 8) * 38, y = 12 + Math.floor(i / 8) * 36; const hot = rnd() > .84;
+      o.push(`<rect x="${x}" y="${y}" width="32" height="30" rx="2" class="v-tile"/>${hot ? `<rect x="${x + 9}" y="${y + 6}" width="12" height="18" class="v-box"><animate attributeName="opacity" values="1;.2;1" dur="${1.2 + rnd()}s" repeatCount="indefinite"/></rect>` : ""}`); }
+  } else if (type === "table") {
+    o.push(`<rect x="60" y="14" width="200" height="172" rx="4" class="v-tile"/>`);
+    for (let j = 0; j < 7; j++) o.push(`<line x1="74" y1="${62 + j * 16}" x2="246" y2="${62 + j * 16}" class="v-line" style="stroke-opacity:.3"/>`);
+    o.push(`<rect x="72" y="24" width="90" height="22" class="v-box"/><rect x="72" y="56" width="176" height="114" class="v-box" stroke-dasharray="4 3"/>
+      <rect x="72" y="56" width="60" height="114" class="v-hot"><animate attributeName="x" values="72;132;188;72" dur="3s" repeatCount="indefinite"/></rect>`);
+  } else if (type === "radar") {
+    let d = "M10 70"; for (let x = 10; x <= 310; x += 4) d += ` L${x} ${(70 + Math.sin(x / 9) * 26 * Math.sin(x / 60) + (rnd() - .5) * 16).toFixed(1)}`;
+    o.push(`<path d="${d}" class="v-edge" fill="none" stroke-dasharray="none"/>`);
+    for (let i = 0; i < 16; i++) for (let j = 0; j < 5; j++) o.push(`<rect x="${10 + i * 19}" y="${122 + j * 13}" width="17" height="11" class="v-acc" opacity="${(.08 + rnd() * .8).toFixed(2)}"/>`);
+    o.push(`<line x1="10" y1="10" x2="10" y2="190" class="v-box"><animate attributeName="x1" values="10;310" dur="3s" repeatCount="indefinite"/><animate attributeName="x2" values="10;310" dur="3s" repeatCount="indefinite"/></line>`);
+  }
+  o.push("</svg>"); return o.join("");
+}
+// pause SMIL animations for reduced-motion users
+function calmViz(root = document) { if (matchMedia("(prefers-reduced-motion: reduce)").matches) root.querySelectorAll("svg.viz").forEach(s => s.pauseAnimations && s.pauseAnimations()); }
+</script>
+<script>
+const $ = s => document.querySelector(s);
+const byId = Object.fromEntries(PROJECTS.map(p => [p.id, p]));
+// theme toggle
+$('#theme').onclick = () => {
+  const cur = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  const next = cur === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next; try { localStorage.setItem('theme', next) } catch (e) {}
+};
+// pillars (layer 1 -> inline expand -> drawer)
+$('#pillars').innerHTML = PILLARS.map(p => `<div class="pillar" id="pl-${p.id}"><button ${p.id === 'perf' ? 'data-shot="1"' : ''} aria-expanded="false" aria-controls="pf-${p.id}">
+  <div class="art">${pillarViz(p.id)}</div>
+  <div class="pm"><div class="mono kicker">${p.n}</div><div class="v">${p.metric}</div><p class="ctx">${p.metricLabel}</p><h3>${p.title}</h3><p>${p.line}</p><span class="open">See the proof · ${p.proof.length} projects ↓</span></div></button>
+  <div class="proof" id="pf-${p.id}"><p class="ml">More proof, from other teams and domains:</p>
+  ${p.proof.map(([id, t]) => `<button class="pr" ${p.id === 'perf' && id === 'rt' ? 'data-shot="2"' : ''} data-open="${id}"><span class="org">${byId[id].org} · ${byId[id].domain}</span><b style="font-weight:500">${t}</b><i>→</i></button>`).join('')}
+  <button class="close" data-close>Collapse ↑</button></div></div>`).join('');
+$('#pillars').addEventListener('click', e => {
+  if (e.target.closest('[data-open]')) return;
+  const pl = e.target.closest('.pillar'); if (!pl || !e.target.closest('button')) return;
+  const open = !pl.classList.contains('x');
+  document.querySelectorAll('.pillar').forEach(x => { x.classList.remove('x'); x.querySelector('button').setAttribute('aria-expanded', 'false'); });
+  if (open) { pl.classList.add('x'); pl.querySelector('button').setAttribute('aria-expanded', 'true'); pl.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+});
+// project reel + capability filter
+const card = (p, i = 0) => `<button class="card" data-caps="${p.caps.join(' ')}" data-open="${p.id}" aria-label="${p.title}: open case file">
+  <div class="art">${viz(p.type, i + 3)}<span class="metric">${p.metric}</span></div>
+  <div class="meta"><div class="mono muted">${p.org} · ${p.year} · <span style="color:var(--acc2)">${p.lead}</span></div><h3>${p.title}</h3><p class="hook">${p.hook}</p>
+  <div class="doms"><span>${p.domain}</span>${p.caps.map(c => `<span>${CAP_LABEL[c]}</span>`).join('')}</div></div></button>`;
+$('#reel').innerHTML = PROJECTS.map(card).join('');
+$('#filters').innerHTML = `<button aria-pressed="true" data-f="">All</button>` + PILLARS.map(p => `<button aria-pressed="false" data-f="${p.id}">${p.short}</button>`).join('');
+function filt(f) {
+  document.querySelectorAll('#filters button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f));
+  let n = 0; document.querySelectorAll('#reel .card').forEach(c => { const on = !f || c.dataset.caps.split(' ').includes(f); c.classList.toggle('dim', !on); n += on; });
+  $('#count').textContent = `${n} project${n > 1 ? 's' : ''}`;
+  $('#reel').scrollTo({ left: 0 });
+}
+$('#filters').onclick = e => { const b = e.target.closest('button'); if (b) filt(b.dataset.f); };
+filt('');
+document.querySelectorAll('[data-reel]').forEach(b => b.onclick = () => { const r = $('#reel'); r.scrollBy({ left: +b.dataset.reel * r.clientWidth * .8, behavior: 'smooth' }); });
+// hero scenes
+$('#sc-lidar').innerHTML = viz('lidar', 4); $('#sc-uav').innerHTML = viz('uav', 5); $('#sc-splat').innerHTML = viz('splat', 6); $('#sc-doc').innerHTML = viz('table', 7);
+let scene = 0, auto = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+function show(i) { scene = i; document.querySelectorAll('.scene').forEach((s, k) => s.classList.toggle('on', k === i));
+  const sc = document.querySelectorAll('.scene')[i]; $('#feedlab').textContent = sc.dataset.lab; $('#feedbot').textContent = sc.dataset.bot;
+  document.querySelectorAll('.domains button').forEach((b, k) => b.setAttribute('aria-selected', k === i)); }
+$('.domains').onclick = e => { const b = e.target.closest('button'); if (b) { auto = false; show(+b.dataset.scene); } };
+setInterval(() => auto && show((scene + 1) % 5), 4500);
+// drawer
+const dlg = $('#dlg');
+function openCase(id) {
+  const p = byId[id];
+  $('#dr').innerHTML = `<div class="dr-top"><span class="mono muted">Case file · ${p.org} · ${p.year}</span><button class="icon-btn" aria-label="Close" onclick="dlg.close()">✕</button></div>
+  <div class="art">${viz(p.type, 7)}</div>
+  <h3 id="dlg-title">${p.title}</h3><p class="muted" style="margin:0">${p.hook}</p>
+  <div class="big"><b>${p.metric}</b><span class="muted">${p.metricLabel}</span>${p.metric2 ? `<b style="margin-left:auto">${p.metric2}</b><span class="muted">${p.metric2Label}</span>` : ''}</div>
+  <p>${p.summary}</p>
+  <div class="mono kicker" style="margin-top:22px">Pipeline</div>
+  <div class="flow">${p.flow.map(s => `<span>${s}</span>`).join('<i>→</i>')}</div>
+  <div class="mono kicker" style="margin-top:22px">What I did</div>
+  <ul>${p.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+  <div class="chips">${p.stack.map(s => `<span class="chip">${s}</span>`).join('')}</div>
+  <div class="mono kicker" style="margin-top:22px">Proves</div><div class="chips">${p.caps.map(c => `<span class="chip" style="border-color:var(--acc2);color:var(--ink)">${CAP_LABEL[c]}</span>`).join('')}<span class="chip">${p.domain}</span></div>
+  ${p.link ? `<p style="margin-top:22px"><a class="btn ghost" href="${p.link}">View on GitHub ↗</a></p>` : ''}`;
+  dlg.showModal(); dlg.querySelector('.dr').scrollTop = 0; calmViz(dlg);
+}
+document.addEventListener('click', e => { const t = e.target.closest('[data-open]'); if (t) openCase(t.dataset.open); });
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+// career
+$('#track').innerHTML = ROLES.map((r, i) => `<div class="stop ${i === 0 ? 'now' : ''}"><details ${i === 0 ? '' : ''}>
+  <summary><div class="mono when">${r.when}</div><h3>${r.org}</h3><div class="ttl">${r.title}</div><span class="more">Expand ↓</span></summary>
+  <div class="body"><p style="margin:0">${r.line}</p>${r.more ? `<ul style="padding-left:18px;margin:8px 0 0">${r.more.map(m => `<li style="margin:6px 0">${m}</li>`).join('')}</ul>` : ''}<div class="chips">${r.tags.map(t => `<span class="chip">${t}</span>`).join('')}</div>
+  ${r.proj.map(id => `<button class="linkbtn" data-open="${id}">${byId[id].title} →</button>`).join('')}</div></details></div>`).join('');
+// heatmap
+const cols = HEAT_COLS;
+$('#heat').innerHTML = `<tr><th></th>${cols.map(c => `<th>${c}</th>`).join('')}</tr>` + SKILLS.map(g => `<tr><th class="g mono" colspan="5">${g.g}</th></tr>` +
+  g.s.map(s => `<tr><td class="n">${s}</td>${HEAT[s].map((l, i) => `<td class="c" data-l="${l}" title="${s} · ${cols[i]}: ${['not used', 'used', 'regular', 'core'][l]}"></td>`).join('')}</tr>`).join('')).join('');
+calmViz();
+$('#oss').innerHTML = OSS.map(o => `<a href="${o.u}"><b>${o.n}</b><span>${o.d}</span></a>`).join('');
+// hero multi-camera scene animation
+(function () {
+  const svg = $("#mcam"), NS = 'http://www.w3.org/2000/svg';
+  // generic multi-camera scene: dot-grid floor, three camera frustums, people with global IDs
+  let g = ''; for (let x = 30; x <= 410; x += 20) for (let y = 40; y <= 260; y += 20) g += `<circle cx="${x}" cy="${y}" r="1" class="pl-dot away" style="fill-opacity:.25"/>`;
+  svg.innerHTML = g + `<polygon class="cam" points="14,14 300,150 150,290"/><polygon class="cam" points="426,14 140,140 300,290"/><polygon class="cam" points="220,292 60,40 380,40"/>
+  <rect x="6" y="6" width="18" height="12" rx="2" class="pl-dot"/><rect x="416" y="6" width="18" height="12" rx="2" class="pl-dot"/><rect x="211" y="284" width="18" height="12" rx="2" class="pl-dot"/>`;
+  const P = Array.from({ length: 12 }, (_, i) => ({ id: i < 6 ? [9, 7, 10, 18, 11, 4][i] : [23, 5, 14, 3, 8, 17][i - 6], away: i % 3 === 0,
+    x: 60 + Math.random() * 320, y: 50 + Math.random() * 200, a: Math.random() * 6.3, s: .25 + Math.random() * .35, hist: [] }));
+  P.forEach(p => { p.trail = document.createElementNS(NS, 'polyline'); p.trail.setAttribute('class', 'pl-trail'); svg.appendChild(p.trail);
+    p.g = document.createElementNS(NS, 'g'); p.g.innerHTML = `<circle r="5" class="pl-dot ${p.away ? 'away' : ''}"/>${p.id === 9 ? '<rect class="pl-box" x="-11" y="-11" width="22" height="22"/>' : ''}<text class="pl-id" x="9" y="-8">${p.id === 9 ? 'ID 09 · PB' : String(p.id).padStart(2, '0')}</text>`;
+    if (p.id !== 9) p.g.querySelector('text').style.fill = 'var(--muted)'; svg.appendChild(p.g); });
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches; let t0 = performance.now();
+  function step(now) {
+    P.forEach(p => { p.a += (Math.random() - .5) * .25; p.x += Math.cos(p.a) * p.s; p.y += Math.sin(p.a) * p.s;
+      if (p.x < 30 || p.x > 410) p.a = Math.PI - p.a; if (p.y < 40 || p.y > 260) p.a = -p.a;
+      p.x = Math.min(410, Math.max(30, p.x)); p.y = Math.min(260, Math.max(40, p.y));
+      p.hist.push(p.x.toFixed(1) + ',' + p.y.toFixed(1)); if (p.hist.length > 40) p.hist.shift();
+      p.trail.setAttribute('points', p.hist.join(' ')); p.g.setAttribute('transform', `translate(${p.x} ${p.y})`); });
+    const s = Math.floor((now - t0) / 1000); $('#clock').textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    if (!still) requestAnimationFrame(step);
+  }
+  if (still) { for (let i = 0; i < 40; i++) step(t0); } else requestAnimationFrame(step);
+})();
+</script>
+</body>
+</html>
