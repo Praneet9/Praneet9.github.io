@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "description": "Builds the /work/<id>/ case pages and their preview images. Run: node build.mjs",
+  "type": "module",
+  "devDependencies": {
+    "playwright": "^1.49.1"
+  }
+}

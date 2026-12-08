@@ -6,7 +6,7 @@ const PROJECTS = [
     title: "Cross-camera tracking",
     hook: "Tracks every person across many cameras and gives each one a single ID.",
     metric: "2×", metricLabel: "better tracking scores than the old trackers",
-    metric2: "−52%", metric2Label: "average position error, down from 2.44 m to 1.16 m",
+    metric2: "−52%", metric2Label: "average position error, down from 2.44 m to 1.16 m",
     summary: "I designed and built a new tracker from scratch. It is a graph neural network (GNN) based on SUSHI, a research paper on hierarchical graph tracking. It links detections from all cameras, so each person keeps one global ID. I also own the multi-sensor video pipeline that the tracker runs in.",
     bullets: [
       "Led the move to production as a stack of 16 pull requests.",
@@ -14,7 +14,7 @@ const PROJECTS = [
       "Built offline and online versions. Both double the tracking metrics of the heuristic trackers.",
       "Moved the Higher Order Tracker (HOT) to online processing, and fixed the stalls and memory failures that broke full-length recordings.",
       "Cut duplicated re-identification (ReID) inference from 4× to 1×.",
-      "Cut positional mean absolute error (MAE) by 52%, from 2.44 m to 1.16 m, with camera calibration and projection work.",
+      "Cut positional mean absolute error (MAE) by 52%, from 2.44 m to 1.16 m, with camera calibration and projection work.",
       "Built GStreamer elements for multi-stream sync and end-of-stream handling, an output element for a third-party data format, a command-line tool for different cameras, end-to-end tests and tracking visualisers.",
       "Upgraded GStreamer to 1.24.12 across the organisation.",
       "Automated prediction and evaluation on GitHub Actions. Ran hyperparameter sweeps on Kubernetes with Argo Workflows.",
@@ -123,7 +123,7 @@ const PROJECTS = [
 const PILLARS = [
   { id: "perception", n: "01", title: "Computer vision and 3D", short: "Vision & 3D",
     line: "Turns camera and sensor data into where things are, in 3D.",
-    metric: "2.4 → 1.2 m", metricLabel: "Multi-camera tracking: average error in each person's position, down from 2.44 m to 1.16 m",
+    metric: "2.4 → 1.2 m", metricLabel: "Multi-camera tracking: average error in each person's position, down from 2.44 m to 1.16 m",
     proof: [["track", "Calibrated cameras and projected people into 3D space"], ["rt", "Built 3D pose from several camera views"],
       ["nav", "Built obstacle maps from LiDAR for a self-driving truck"], ["sim", "Tested 3D scene rebuilding from drone footage"], ["docs", "Found tables in scanned invoices (accuracy 70% → 90%+)"]] },
   { id: "perf", n: "02", title: "Speed and scale", short: "Speed",
@@ -262,7 +262,7 @@ function viz(type, seed = 1) {
       o.push(`<path d="M152 ${30 + Math.min(i, 3) * 44} C 175 ${30 + Math.min(i, 3) * 44}, 175 ${y + 13}, 196 ${y + 13}" class="v-edge" fill="none">${dash()}</path>
       <rect x="196" y="${y}" width="76" height="26" rx="4" class="v-tile"/><text x="204" y="${y + 17}" class="v-lab">${m}</text>
       <rect x="196" y="${y}" width="0" height="26" rx="4" class="v-hot"><animate attributeName="width" values="0;76;0" dur="2.4s" begin="${i * .3}s" repeatCount="indefinite"/></rect>`); });
-    o.push(`<path d="M272 100 L298 100" class="v-edge">${dash()}</path><g transform="translate(300 100)"><polygon points="-6,-18 10,-10 10,10 -6,18" class="v-acc"/></g><text x="196" y="194" class="v-lab">A100 · TRITON · TENSORRT</text>`);
+    o.push(`<path d="M272 100 L298 100" class="v-edge">${dash()}</path><g transform="translate(300 100)"><polygon points="-6,-18 10,-10 10,10 -6,18" class="v-acc"/></g><text x="184" y="194" class="v-lab">A100 · TRITON · TENSORRT</text>`);
   } else if (type === "lidar") {
     // occupancy grid + rotating LiDAR sweep + planned path to waypoint
     const cx = 92, cy = 150;
