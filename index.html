@@ -50,7 +50,7 @@
   </div>
 
   <section id="caps" class="first">
-  <div class="sh"><div><div class="k">// 3 skills</div><h2>What I do</h2></div><p>Three skills, each with proof from more than one company. Pick one to see it.</p></div>
+  <div class="sh"><div><h2>What I do</h2></div><p>Three skills, each with proof from more than one company. Pick one to see it.</p></div>
   <div class="graph">
     <div class="ghead"><span class="m muted">from research paper to product</span><span class="m" style="color:var(--ok)">● 3 of 3 running</span></div>
     <div class="pipe" role="tablist" aria-label="Capabilities" id="pipe"></div>
@@ -59,18 +59,18 @@
   </section>
 
   <section id="work">
-    <div class="sh"><div><div class="k">// <span id="pcount"></span> projects</div><h2>Projects</h2></div><p>Systems I built or led, from live video to robotics. Pick one to preview it, or open the full case.</p></div>
+    <div class="sh"><div><h2>Projects</h2></div><p>Systems I built or led, from live video to robotics. Pick one to preview it, or open the full case.</p></div>
     <div class="chips" id="filters" role="group" aria-label="Filter projects"></div>
     <div class="md"><div class="list" id="list" role="tablist" aria-label="Projects" aria-orientation="vertical"></div><div class="detail" id="detail" role="tabpanel"></div></div>
   </section>
 
   <section id="experience">
-    <div class="sh"><div><div class="k">// 2019 – now</div><h2>Experience</h2></div><p>Four roles since 2019, plus an MSc. Open one to see what I did there.</p></div>
+    <div class="sh"><div><h2>Experience</h2></div><p>Four roles since 2019, plus an MSc. Open one to see what I did there.</p></div>
     <div class="log" id="logs"></div>
   </section>
 
   <section id="skills">
-    <div class="sh"><div><div class="k">// 16 skills · 4 roles</div><h2>Skills</h2></div><p>How much I used each skill in each role. Pick a skill to see the projects that used it.</p></div>
+    <div class="sh"><div><h2>Skills</h2></div><p>How much I used each skill in each role. Pick a skill to see the projects that used it.</p></div>
     <div class="sk-wrap">
       <div class="heat-card"><table class="heat" id="heat"></table>
         <div class="heat-key" aria-hidden="true"><span><i></i>not used</span><span><i data-l="1"></i>used</span><span><i data-l="2"></i>regular</span><span><i data-l="3"></i>core</span></div></div>
@@ -79,7 +79,7 @@
   </section>
 
   <section id="about">
-    <div class="sh"><div><div class="k">// beyond the résumé</div><h2>About me</h2></div></div>
+    <div class="sh"><div><h2>About me</h2></div></div>
     <div class="about">
       <div class="card"><div class="bd">
         <p>I like the point where the maths meets the hardware. A model gets interesting for me once it runs on a real stream, all day, without falling over.</p>
@@ -92,7 +92,7 @@
 </main>
 
 <footer id="contact"><div class="wrap">
-  <div><div class="m acc">// contact</div><h2>Get in touch</h2><p>Have a model that needs to leave the notebook? Email is the fastest way to reach me.</p></div>
+  <div><h2>Get in touch</h2><p>Have a model that needs to leave the notebook? Email is the fastest way to reach me.</p></div>
   <div style="display:grid;gap:12px;justify-items:start"><a class="btn" href="mailto:praneetbomma@gmail.com">praneetbomma@gmail.com</a>
     <div class="links"><a href="https://github.com/Praneet9">GitHub</a><a href="https://linkedin.com/in/praneet9">LinkedIn</a><a href="Praneet.pdf">Résumé (PDF)</a></div>
     <p class="m muted updated">Last updated <time id="updated"></time></p></div>
@@ -171,7 +171,6 @@ applyFilter();
 
 
 // ---- experience log
-$('#pcount').textContent = PROJECTS.length;
 $('#logs').innerHTML = ROLES.map((r, i) => `<details ${i === 0 ? 'open' : ''}><summary><span class="g">▸</span><span class="msg">${r.org}<small>${r.title}</small></span><span class="when">${r.when}</span></summary>
   <div class="bd"><p>${r.line}</p>${r.proj.map(id => `<a class="lk" href="work/${id}/">→ ${byId[id].title}</a>`).join('')}</div></details>`).join('');
 
