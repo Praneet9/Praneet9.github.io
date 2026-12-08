@@ -95,7 +95,7 @@ h1 span{color:var(--muted);display:block}
 .ev a:hover b{color:var(--acc)} .ev .org{font:500 11px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
 .ev b{font-weight:500} .ev .go{color:var(--acc)}
 /* sections */
-section{padding:88px 0 0}
+section{padding:88px 0 0} section.first{padding-top:0}
 .sh{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:24px}
 .sh .k{font:500 12.5px var(--mono);color:var(--acc)}
 .sh h2{margin:6px 0 0;font-size:clamp(28px,3.4vw,42px);letter-spacing:-.035em;line-height:1.05;font-weight:600}
@@ -132,14 +132,13 @@ section{padding:88px 0 0}
 .log{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:6px 0;box-shadow:var(--shadow)}
 .log details{border-bottom:1px solid var(--line);padding:0 22px}
 .log details:last-child{border-bottom:0}
-.log summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:18px 76px 1fr auto;gap:14px;align-items:baseline;padding:17px 0;font-family:var(--mono);font-size:12.5px}
+.log summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:18px 1fr auto;gap:14px;align-items:baseline;padding:17px 0;font-family:var(--mono);font-size:12.5px}
 .log summary::-webkit-details-marker{display:none}
 .log .g{color:var(--acc);display:inline-block;transition:transform .2s}
 .log details[open] .g{transform:rotate(90deg)}
-.log .h{color:var(--ok)}
 .log .msg{font:600 16.5px var(--sans);letter-spacing:-.01em} .log .msg small{font:400 13.5px var(--sans);color:var(--muted);margin-left:8px}
 .log .when{color:var(--muted);white-space:nowrap}
-.log .bd{padding:0 0 20px 108px;font-size:15px;line-height:1.6}
+.log .bd{padding:0 0 20px 32px;font-size:15px;line-height:1.6}
 .log .bd p{margin:0 0 10px;max-width:62ch}
 .log .lk{all:unset;cursor:pointer;display:inline-flex;gap:6px;font:500 13px var(--mono);color:var(--acc);margin:4px 14px 0 0}
 .log .lk:hover{text-decoration:underline}
@@ -191,6 +190,7 @@ section{padding:88px 0 0}
 .list2 .lbl{font:500 12px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:0 0 4px}
 footer{margin-top:104px;border-top:1px solid var(--line);background:var(--surface)}
 footer .wrap{padding-top:48px;padding-bottom:48px;display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+footer p{margin:12px 0 0;color:var(--muted);max-width:30em}
 footer h2{margin:8px 0 0;font-size:clamp(30px,4.4vw,52px);letter-spacing:-.04em;line-height:1.02;font-weight:600}
 footer .links{display:flex;gap:16px;font:500 13px var(--mono)}
 /* case pages (/work/<id>/): serif long read (from concept B) */
@@ -259,7 +259,7 @@ article.lr{max-width:780px;margin:0 auto;padding:36px 24px 80px}
   .hero{padding-top:32px}
   .ev a{grid-template-columns:1fr auto;gap:3px 10px} .ev .org{grid-column:1/-1}
   .insp .body,.detail .body{padding:18px} .detail .art{aspect-ratio:16/10}
-  .log details{padding:0 14px} .log summary{grid-template-columns:14px 1fr;gap:4px 10px} .log .h{display:none} .log .when{grid-column:2}
+  .log details{padding:0 14px} .log summary{grid-template-columns:14px 1fr;gap:4px 10px} .log .when{grid-column:2}
   .log .msg small{display:block;margin:2px 0 0}
   .log .bd{padding-left:24px}
   .gsub{display:none}
