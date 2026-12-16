@@ -107,12 +107,12 @@ const PROJECTS = [
     ],
     flow: ["Radar segment", "CRNN", "Focal Loss", "Ensemble", "Human / animal"],
     stack: ["PyTorch", "CRNN", "LSTM", "Focal Loss"], link: "https://github.com/Praneet9/mafat-radar-challenge-seekers" },
-  { id: "segformer", lead: "Built", caps: ["perception"], domain: "Aerial imagery", type: "segment", org: "Open source", year: "2022",
+  { id: "segformer", lead: "Built", caps: ["perception"], domain: "Aerial imagery", type: "segment", org: "Deep Learning Analytics", year: "2022",
     title: "Labelling drone photos pixel by pixel",
     hook: "Labels every pixel of an aerial drone photo, and anyone can try it in the browser.",
     metric: "Live", metricLabel: "demo on HuggingFace Spaces, where you can upload your own photo",
     metric2: "121", metric2Label: "claps on the Medium article about how I trained it",
-    summary: "SegFormer is a transformer model for semantic segmentation: it gives every pixel in an image a class, such as building, road or tree. I trained it on a public dataset of aerial photos taken by drones, then published the model and a live demo on the Deep Learning Analytics HuggingFace account and wrote up the training on Medium.",
+    summary: "SegFormer is a transformer model for semantic segmentation: it gives every pixel in an image a class, such as building, road or tree. At Deep Learning Analytics I trained it on a public dataset of aerial photos taken by drones, then published the model and a live demo on the company's HuggingFace account and wrote up the training on Medium.",
     bullets: [
       "Trained SegFormer, a transformer for semantic segmentation, on aerial drone photos.",
       "Wrote the data preparation, including crop-based data augmentation.",
@@ -205,7 +205,7 @@ const ROLES = [
       "Wrote a bash script and a Docker image so that the cohort and later students could set up the Repast simulation library easily."
     ] },
   { org: "Deep Learning Analytics", title: "Machine Learning Engineer", when: "Aug 2021 – Sep 2022", where: "Remote (Canada)",
-    line: "Live analytics on twelve 4K video streams, 3D pose and live 3D graphics.", tags: ["Real time", "GPUs", "3D pose"], proj: ["rt"],
+    line: "Live analytics on twelve 4K video streams, 3D pose and live 3D graphics.", tags: ["Real time", "GPUs", "3D pose"], proj: ["rt", "segformer"],
     more: [
       "Made data processing 8× faster, from 2 hours to 15 minutes, by vectorising pandas code and moving it to cuDF (dataframes on the GPU).",
       "Built the data pipeline and a branched deep model from scratch, with 3D convolutions and LSTMs, to predict rain attenuation (signal loss in rain) from spatial and sensor data."
