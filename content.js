@@ -33,7 +33,7 @@ const PROJECTS = [
       "Wrote LibTorch code and CUDA kernels for instance segmentation post-processing.",
       "Improved the object detection, instance segmentation, classification and pose estimation models on 4K streams.",
       "Built multi-view 3D pose pipelines with multiple-view geometry.",
-      "Built data ingestion and feature extraction for event classification. It reached 90%+ AUC (area under the curve) and automated hours of manual labelling.",
+      "Built data ingestion and feature extraction for event classification, using XGBoost (a gradient-boosted tree model). It reached 90%+ AUC (area under the curve) and automated hours of manual labelling.",
       "Wrote C++ tools for real-time 3D visualisation with OpenGL, Cinder and Unreal Engine. They overlay 3D reconstructions, live tracking, skeletal pose and analytics graphics on UHD video, with the camera movement synced to the video.",
       "Trained autoencoders and conditional GANs (generative adversarial networks) in PyTorch for floor pattern transfer. Used illumination transfer to copy light and shadow, and tested PyVista and Blender for rendering."
     ],
@@ -64,7 +64,7 @@ const PROJECTS = [
       "Wrote the UI and backend in React and Flask, and demoed them to clients.",
       "Built computer-generated forces (CGF) in C++ with EnTT, an entity-component-system library, and GDAL, a geospatial library. The CGF supports spatial reasoning and dynamic force generation.",
       "Dockerized 11 systems and wrote Git workflows for their builds. Patched them to work with legacy versions, and deployed them with Docker Compose, health checks and failure handling.",
-      "Built a RAG (retrieval-augmented generation) system on Gemma 2 to check doctrine, in an air-gapped network. It cost 80% less than Gemini 1.5 Pro calls, with no loss in accuracy."
+      "Built a RAG (retrieval-augmented generation) system on Gemma 2 to check doctrine, in an air-gapped network (no internet access). It replaced an instruction-based LLM with a 100,000-token context window, and cost 80% less than Gemini 1.5 Pro calls, with no loss in accuracy."
     ],
     flow: ["Ground + drone footage", "NeRF / Gaussian Splatting", "3D scene", "LLM scenario planner", "CGF in C++", "Simulation"],
     stack: ["NeRF", "Gaussian Splatting", "LLMs", "C++", "EnTT", "GDAL", "React", "Flask", "Docker"] },
@@ -96,16 +96,17 @@ const PROJECTS = [
   { id: "mafat", lead: "Competed", caps: ["research"], domain: "Radar", type: "radar", org: "Competition", year: "2020",
     title: "Radar challenge: human or animal?",
     hook: "Tells people from animals using only radar signals. Ranked 23rd in the world.",
-    metric: "#23", metricLabel: "global rank on the public leaderboard",
+    metric: "#23", metricLabel: "global rank on the public leaderboard, among about 300 teams",
     metric2: "0.9028", metric2Label: "ROC AUC (accuracy score)",
-    summary: "A data science competition run by the Israeli Ministry of Defense and its Directorate of Defense Research & Development (DDR&D). The task: classify radar signal segments as human or animal.",
+    summary: "A data science competition run by the Israeli Ministry of Defense and its Directorate of Defense Research & Development (DDR&D). The task: tell people from animals using signals from ground radars that watch a fixed area. Each sample is a 32 × 128 grid of readings, and only about 500 of the roughly 6,000 samples were people. The result was 23rd place among about 300 teams.",
     bullets: [
-      "Built a CRNN (convolutional recurrent neural network) from scratch.",
-      "Handled the class imbalance with Focal Loss and hyperparameter tuning.",
+      "Built a CRNN (convolutional recurrent neural network) from scratch. The convolutional layers pick out patterns in each signal, and the LSTM (long short-term memory) layers follow how those patterns change over time.",
+      "Found that people and animals look very alike in the raw signal, so the model has to read patterns in both space and time.",
+      "Handled the imbalance, about 500 human samples against about 5,500 animal ones, with Focal Loss (a loss that gives the rare class more weight) and hyperparameter tuning.",
       "Used an ensemble that picks the better score of two strong models. Also explored transformers to lift the score."
     ],
     flow: ["Radar segment", "CRNN", "Focal Loss", "Ensemble", "Human / animal"],
-    stack: ["PyTorch", "CRNN", "Focal Loss"], link: "https://github.com/Praneet9/mafat-radar-challenge-seekers" }
+    stack: ["PyTorch", "CRNN", "LSTM", "Focal Loss"], link: "https://github.com/Praneet9/mafat-radar-challenge-seekers" }
 ];
 
 // Capability pillars: layer 1. Each has a proof metric and evidence across companies and domains.
@@ -166,12 +167,38 @@ const ROLES = [
     line: "I was the team's main AI expert, on simulation software for military training.",
     tags: ["3D scenes", "LLMs", "C++"], proj: ["sim"] },
   { org: "University of Sheffield", title: "MSc Autonomous and Intelligent Systems", when: "2022 – 2023", where: "Sheffield",
-    line: "Graduated with Distinction.", tags: ["Distinction"], proj: [] },
+    line: "Graduated with Distinction. My dissertation was on explainable AI for cancer cell images.", tags: ["Distinction"], proj: [],
+    more: [
+      "Dissertation: compared four ways of showing which parts of a cell image a classifier used (GradCAM, layer-wise relevance propagation, saliency maps and visual attention). I scored them with deletion and addition tests, and wrote the scoring code from scratch.",
+      "Led an industry project on deep reinforcement learning in additive manufacturing (3D printing).",
+      "Led the team with the best results in the cohort on the Anasazi agent-based simulation, matching the best published results from 2009.",
+      "Wrote a bash script and a Docker image so that the cohort and later students could set up the Repast simulation library easily."
+    ] },
   { org: "Deep Learning Analytics", title: "Machine Learning Engineer", when: "Aug 2021 – Sep 2022", where: "Remote (Canada)",
-    line: "Live analytics on twelve 4K video streams, 3D pose and live 3D graphics.", tags: ["Real time", "GPUs", "3D pose"], proj: ["rt"] },
+    line: "Live analytics on twelve 4K video streams, 3D pose and live 3D graphics.", tags: ["Real time", "GPUs", "3D pose"], proj: ["rt"],
+    more: [
+      "Made data processing 8× faster, from 2 hours to 15 minutes, by vectorising pandas code and moving it to cuDF (dataframes on the GPU).",
+      "Built the data pipeline and a branched deep model from scratch, with 3D convolutions and LSTMs, to predict rain attenuation (signal loss in rain) from spatial and sensor data."
+    ] },
   { org: "Blackstraw.ai", title: "Data Scientist / ML Engineer", when: "Sep 2019 – Aug 2021", where: "Mumbai",
     line: "Self-driving, video safety and document AI. Named Outstanding Performer in Q2 and Q3 2020, and Q1 2021.", tags: ["Edge AI", "Robotics", "Video"],
-    proj: ["nav", "hrms", "docs"] }
+    proj: ["nav", "hrms", "docs"] },
+  { org: "Vidgyor Media Technologies", title: "Machine Learning Engineer", when: "Jun 2019 – Aug 2019", where: "Bangalore",
+    line: "A three-month role on an ad (advertisement) detection system for video streams.", tags: ["Video", "Tooling"], proj: [],
+    more: [
+      "Rebuilt the pipeline with modular code, better data retention practices and standard steps for future changes.",
+      "Reduced false alarms by improving the pattern recognition.",
+      "Built a tool for adding and testing new ad patterns on live or saved streams. Adding, testing and releasing a pattern went from 2 days to 5 minutes.",
+      "Built a proof of concept for audio fingerprinting to support the ad detection."
+    ] },
+  { org: "Mumbai University", title: "B.E. in Computer Science", when: "2015 – 2019", where: "Mumbai",
+    line: "My first degree. Alongside it I ran the college programming club and organised a state-level hackathon.", tags: ["Degree"], proj: [],
+    more: [
+      "Head of The Programmer's Club at the college.",
+      "Lead organiser of the ERR_404 2.0 state-level hackathon, and part of the core and technical committee for the first ERR_404.",
+      "Reached the Smart India Hackathon grand finale in 2018, and was first runner-up at two state-level hackathons in 2017.",
+      "Assisted the PhD research project of Dr Saiqa Khan, an assistant professor, on plant disease detection with IoT (sensors) and machine learning."
+    ] }
 ];
 
 const SKILLS = [
@@ -210,6 +237,66 @@ const TOOLKIT = [
   { g: "Machine learning", s: ["PyTorch", "PyTorch Distributed", "TensorFlow", "Keras", "scikit-learn"] },
   { g: "Deployment", s: ["Git", "Docker", "Kubernetes", "Argo Workflows", "GitHub Actions", "DeepStream", "GStreamer", "TensorRT", "Triton", "ONNX", "OpenVINO", "AWS"] },
   { g: "Libraries", s: ["LibTorch", "OpenCV", "HuggingFace", "NLTK", "cuDF", "Pandas", "NumPy", "Matplotlib"] }
+];
+
+// More projects: shown as a compact list under Projects. u = link, ul = its label, s = GitHub stars (checked 16 Dec 2026)
+const MORE = [
+  { t: "Invoice field extraction (ReLIE)", k: "Research paper", y: "2020", s: 98, u: "https://github.com/Praneet9/Representation-Learning-for-Information-Extraction", ul: "GitHub",
+    d: "My PyTorch version of a Google Research paper that finds fields such as invoice number, date and total in form-like documents. I built the network from the paper, filled the gaps it leaves out, and used Focal Loss for the class imbalance. I trained it on my own labelled invoices plus a public dataset." },
+  { t: "Docify: reading Indian ID cards", k: "App", y: "2019", s: 35, u: "https://github.com/Praneet9/Docify", ul: "GitHub",
+    d: "A web service that reads the details from a photo of an Indian ID card (Aadhaar, PAN or driving licence) and returns them as JSON. It finds the text with a text detection model (CTPN) and reads it with Tesseract OCR (optical character recognition)." },
+  { t: "Explaining cancer cell classifiers", k: "MSc dissertation", y: "2023",
+    d: "I compared GradCAM, layer-wise relevance propagation, saliency maps and visual attention, which show which parts of a cell image a model used. I scored them by deleting or adding the highlighted parts and watching the model's confidence, and wrote the scoring code from scratch." },
+  { t: "Labelling drone photos pixel by pixel", k: "Computer vision", y: "2022", s: 22, u: "https://github.com/Praneet9/SegFormer_Segmentation", ul: "GitHub",
+    d: "SegFormer, a transformer model, trained for semantic segmentation (labelling every pixel) of aerial photos taken by drones. The model and a live demo are on HuggingFace, and I wrote an article about it." },
+  { t: "Travel mode from GPS traces", k: "Research paper", y: "2023", u: "https://www.sciencedirect.com/science/article/pii/S0968090X22003709", ul: "The paper",
+    d: "My version of the paper Trajectory-as-a-Sequence, which tells whether a trip was on foot, by bike, by car or by taxi. I cleaned a 5 GB dataset in five steps (pandas vectorisation and multiprocessing), built features from the GPS points, and trained a sequence model (convolutional encoder, bidirectional LSTM decoder) from scratch." },
+  { t: "Open-source ventilator software", k: "Open source", u: "https://github.com/pez-globo/pufferfish-software", ul: "GitHub",
+    d: "Software for Pufferfish, an open-source ICU ventilator designed to be cheap and quick to build. I automated its install on Raspberry Pi with PhD researchers from Stanford University and the University of Utah, wrote system services for each software part, and added security and failure handling." },
+  { t: "Visualising what an LSTM learns", k: "Deep learning", y: "2019", s: 24, u: "https://github.com/Praneet9/Visualising-LSTM-Activations", ul: "GitHub",
+    d: "Shows what single cells of a text-generating LSTM (a recurrent neural network) respond to, as colour maps over the text. I wrote it up on Medium." },
+  { t: "Faster updates for an ad detection system", k: "Work", y: "2019",
+    d: "At Vidgyor Media Technologies I added a tool for adding and testing new ad patterns on live or saved streams. Adding, testing and releasing a pattern went from 2 days to 5 minutes." },
+  { t: "Skin disease check on Telegram", k: "Hackathon", y: "2019", s: 16, u: "https://github.com/Praneet9/Skin_Disease", ul: "GitHub",
+    d: "Built in 24 hours at the Unscript 2k19 hackathon. You send a photo of your skin to a Telegram bot, and it names the likely skin disease or says the skin looks healthy." },
+  { t: "Spotting weapons in images", k: "Computer vision", y: "2019", s: 12, u: "https://github.com/Praneet9/Weapon_Detection", ul: "GitHub",
+    d: "A first model for spotting guns in images, built on Tiny YOLOv2 (a small object detector). I also exported it to TensorFlow Lite and other formats." },
+  { t: "Smart Editor", k: "App", y: "2017", s: 10, u: "https://github.com/Praneet9/Smart_Editor", ul: "GitHub",
+    d: "A web app that turns a photo of a handwritten form into a digital one. You upload the blank form once, then upload filled copies and get the text back." },
+  { t: "Tomato plant disorder detection", k: "Research", y: "2018", u: "https://github.com/Praneet9/Plant_Monitor", ul: "GitHub",
+    d: "Predicts disorders in tomato plants from leaf photos and from IoT sensor readings, using two separate models. The paper was published at the Asia-Pacific Federation for Information Technology in Agriculture (AFITA) conference at IIT Bombay." },
+  { t: "Voices of Mumbai", k: "App", y: "2018", u: "https://github.com/Praneet9/Voices_of_Mumbai", ul: "GitHub",
+    d: "A Telegram bot for reporting potholes. You send a photo and your location, the complaint is filed, and a model rates how bad the pothole is so the admin can choose what to fix first." },
+  { t: "E-CheckIn", k: "App", y: "2017", u: "https://github.com/Praneet9/ECheckIn", ul: "GitHub",
+    d: "An Android app that checks in registered guests with the QR code sent after they register. I built it for the ERR_404 state-level hackathon to avoid long queues." },
+  { t: "Learning CUDA in public", k: "Learning", y: "2025", u: "https://github.com/Praneet9/GPUProgramming", ul: "GitHub",
+    d: "A daily log of CUDA exercises that follows the book Programming Massively Parallel Processors: matrix multiply (including a tiled version with shared memory), transpose, grayscale and blur." }
+];
+
+const HONOURS = [
+  { n: "Outstanding Performer, 3 times", d: "Blackstraw.ai · Q2, Q3 2020 · Q1 2021", u: "#experience" },
+  { n: "MSc with Distinction", d: "University of Sheffield", u: "#experience" },
+  { n: "23rd of about 300 teams, MAFAT radar challenge", d: "case →", u: "work/mafat/" },
+  { n: "Smart India Hackathon, grand finale", d: "national level · 2018" },
+  { n: "First runner-up, KJSCE hackathon", d: "state level · 2017" },
+  { n: "First runner-up, ITSA hackathon", d: "state level · 2017" }
+];
+
+// c = Medium claps, static as of 16 Dec 2026 (shown only from 10 up)
+const WRITING = [
+  { t: "Supercharging Pandas: 3600x faster with vectorization and cuDF", p: "Medium · 2023", u: "https://praneet9.medium.com/supercharging-pandas-3600x-faster-with-vectorization-and-cudf-11147145172f", c: 2 },
+  { t: "Detecting defects in PCBs with YOLOX using OpenMMLab", p: "Towards Data Science · 2022", u: "https://medium.com/data-science/detecting-defects-in-pcbs-with-yolox-using-openmmlab-91c1775ac884", c: 18 },
+  { t: "Semantic Segmentation with SegFormer", p: "Geek Culture · 2022", u: "https://medium.com/geekculture/semantic-segmentation-with-segformer-2501543d2be4", c: 121 },
+  { t: "Real-time Object Detection on CPU", p: "Towards Data Science · 2021", u: "https://medium.com/data-science/real-time-object-detection-on-cpu-9f77d32deeaf", c: 101 },
+  { t: "Distributed Training in PyTorch, Part 1: Distributed Data Parallel", p: "Analytics Vidhya · 2021", u: "https://medium.com/analytics-vidhya/distributed-training-in-pytorch-part-1-distributed-data-parallel-ae5c645e74cb", c: 54 },
+  { t: "Visualising LSTM Activations in Keras", p: "Towards Data Science · 2020", u: "https://medium.com/data-science/visualising-lstm-activations-in-keras-b50206da96ff", c: 369 },
+  { t: "Indian financial markets in the pandemic", p: "open report · 2020", u: "https://github.com/Praneet9/financial-markets-analysis-2020" },
+  { t: "Disorder detection of tomato plants", p: "AFITA conference, IIT Bombay · 2018" }
+];
+
+const CERTS = [
+  { n: "Deep Learning Specialisation", d: "Coursera" },
+  { n: "30 Days of Federated Learning", d: "OpenMined" }
 ];
 
 const OSS = [

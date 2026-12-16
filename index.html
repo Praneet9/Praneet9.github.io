@@ -62,10 +62,15 @@
     <div class="sh"><div><h2>Projects</h2></div><p>Systems I built or led, from live video to robotics. Pick one to preview it, or open the full case.</p></div>
     <div class="chips" id="filters" role="group" aria-label="Filter projects"></div>
     <div class="md"><div class="list" id="list" role="tablist" aria-label="Projects" aria-orientation="vertical"></div><div class="detail" id="detail" role="tabpanel"></div></div>
+    <div class="more">
+      <h3>More projects</h3>
+      <p>Research paper implementations, apps, hackathons and open source work. Most link to the code.</p>
+      <div class="mlist" id="mlist"></div>
+    </div>
   </section>
 
   <section id="experience">
-    <div class="sh"><div><h2>Experience</h2></div><p>Four roles since 2019, plus an MSc. Open one to see what I did there.</p></div>
+    <div class="sh"><div><h2>Experience</h2></div><p>Five roles since 2019 and two degrees. Open one to see what I did there.</p></div>
     <div class="log" id="logs"></div>
   </section>
 
@@ -79,14 +84,24 @@
   </section>
 
   <section id="about">
-    <div class="sh"><div><h2>About me</h2></div></div>
-    <div class="about">
-      <div class="card"><div class="bd">
+    <div class="sh"><div><h2>About me</h2></div><p>A little about me, and the writing, open source work and honours behind the projects.</p></div>
+    <div class="card me">
+      <div class="me-ph"><img src="assets/avatar-headphones.png" alt="Illustrated avatar of Praneet wearing headphones" width="164" height="219"></div>
+      <div class="me-tx">
         <p>I like the point where the maths meets the hardware. A model gets interesting for me once it runs on a real stream, all day, without falling over.</p>
         <p>Before the GPUs, I played cricket professionally for a short time. I'm still a die-hard Manchester United fan. I hold an MSc in Autonomous and Intelligent Systems from the University of Sheffield, with Distinction.</p>
         <p class="quote">“Curiosity might have killed the cat, but it also cured polio.”</p>
-      </div></div>
-      <div class="card"><div class="bd list2" id="oss"></div></div>
+      </div>
+    </div>
+    <div class="abt">
+      <div class="stack">
+        <div class="card"><div class="bd"><h3>Writing</h3><p class="cap">Articles on Medium and a conference paper, 2018 to 2023.</p><div class="list2" id="wr"></div></div></div>
+        <div class="card"><div class="bd"><h3>Courses</h3><div class="list2" id="crs"></div></div></div>
+      </div>
+      <div class="stack">
+        <div class="card"><div class="bd"><h3>Honours</h3><div class="list2" id="hon"></div></div></div>
+        <div class="card"><div class="bd"><h3>Open source</h3><div class="list2" id="oss"></div></div></div>
+      </div>
     </div>
   </section>
 </main>
@@ -170,14 +185,21 @@ $('#heat').onclick = e => { const b = e.target.closest('[data-skill]'); if (!b) 
 applyFilter();
 
 
+// ---- more projects: six rows, the rest behind a toggle
+const mrow = m => { const inner = `<div><b>${m.t}</b><p>${m.d}</p></div><div class="mm"><span>${[m.k, m.y].filter(Boolean).join(' · ')}</span>${m.s ? `<span>${m.s} stars on GitHub</span>` : ''}${m.u ? `<span class="go">${m.ul} ↗</span>` : ''}</div>`;
+  return m.u ? `<a class="mrow" href="${m.u}">${inner}</a>` : `<div class="mrow">${inner}</div>`; };
+$('#mlist').innerHTML = MORE.slice(0, 6).map(mrow).join('') + `<details><summary><span class="so">Show ${MORE.length - 6} more projects</span><span class="sc">Show fewer</span></summary>${MORE.slice(6).map(mrow).join('')}</details>`;
+
 // ---- experience log
 $('#logs').innerHTML = ROLES.map((r, i) => `<details ${i === 0 ? 'open' : ''}><summary><span class="g">▸</span><span class="msg">${r.org}<small>${r.title}</small></span><span class="when">${r.when}</span></summary>
-  <div class="bd"><p>${r.line}</p>${r.proj.map(id => `<a class="lk" href="work/${id}/">→ ${byId[id].title}</a>`).join('')}</div></details>`).join('');
+  <div class="bd"><p>${r.line}</p>${r.more ? `<ul>${r.more.map(m => `<li>${m}</li>`).join('')}</ul>` : ''}${r.proj.map(id => `<a class="lk" href="work/${id}/">→ ${byId[id].title}</a>`).join('')}</div></details>`).join('');
 
-// ---- open source + honours
-$('#oss').innerHTML = `<p class="lbl">Open source</p>` + OSS.map(o => `<a href="${o.u}"><b>${o.n}</b><span>${o.d}</span></a>`).join('') +
-  `<p class="lbl" style="margin-top:20px">Honours</p><a href="#experience"><b>Outstanding Performer, 3 times</b><span>Blackstraw.ai · Q2, Q3 2020 · Q1 2021</span></a>
-  <a href="#experience"><b>MSc with Distinction</b><span>University of Sheffield</span></a><a href="work/mafat/"><b>23rd in the world, MAFAT radar challenge</b><span>case →</span></a>`;
+// ---- about: honours, open source, courses and writing, each in its own card
+const li = (n, d, u) => u ? `<a href="${u}"><b>${n}</b><span>${d}</span></a>` : `<div class="row"><b>${n}</b><span>${d}</span></div>`;
+$('#hon').innerHTML = HONOURS.map(x => li(x.n, x.d, x.u)).join('');
+$('#oss').innerHTML = OSS.map(o => li(o.n, o.d, o.u)).join('');
+$('#crs').innerHTML = CERTS.map(c => li(c.n, c.d)).join('');
+$('#wr').innerHTML = WRITING.map(w => li(w.t, w.p + (w.c >= 10 ? `<br>${w.c} claps on Medium` : ''), w.u)).join('') + li('All articles on Medium', 'profile ↗', 'https://praneet9.medium.com/');
 calmViz();
 // last updated: GitHub Pages sends the deploy time as Last-Modified, so this follows every push
 (function () { var d = new Date(document.lastModified), t = document.getElementById('updated'); if (isNaN(d)) return t.parentNode.remove();

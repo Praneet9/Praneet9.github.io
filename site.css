@@ -139,6 +139,7 @@ section{padding:88px 0 0} section.first{padding-top:0}
 .log .when{color:var(--muted);white-space:nowrap}
 .log .bd{padding:0 0 20px 32px;font-size:15px;line-height:1.6}
 .log .bd p{margin:0 0 10px;max-width:62ch}
+.log .bd ul{margin:0 0 12px;padding-left:18px;max-width:62ch} .log .bd li{margin:5px 0}
 .log .lk{all:unset;cursor:pointer;display:inline-flex;gap:6px;font:500 13px var(--mono);color:var(--acc);margin:4px 14px 0 0}
 .log .lk:hover{text-decoration:underline}
 /* skills: heatmap (depth values live in content.js, SKILL DEPTH block) + toolkit pills */
@@ -169,11 +170,37 @@ section{padding:88px 0 0} section.first{padding-top:0}
 .kit .lbl{font:500 11px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:18px 0 8px}
 .pills{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .pills li{font-size:13px;line-height:1;padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2)}
+/* more projects */
+.more{margin-top:56px}
+.more h3{margin:0;font-size:22px;letter-spacing:-.02em;font-weight:600}
+.more>p{margin:4px 0 16px;color:var(--muted)}
+.mlist{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:8px 28px;padding:16px 22px;border-top:1px solid var(--line);text-decoration:none;color:inherit}
+.mlist>.mrow:first-child{border-top:0}
+.mrow b{display:block;font-weight:600;font-size:15.5px;letter-spacing:-.01em}
+.mrow p{margin:4px 0 0;font-size:14px;line-height:1.55;color:var(--muted);max-width:64ch}
+.mrow .mm{font:400 12px var(--mono);color:var(--muted);text-align:right;display:grid;gap:4px;align-content:start}
+.mrow .go{color:var(--acc);font-weight:500}
+a.mrow:hover b{color:var(--acc)} a.mrow:hover{background:var(--surface-2)}
+.mlist summary{list-style:none;cursor:pointer;padding:15px 22px;font:500 13px var(--mono);color:var(--acc);border-top:1px solid var(--line);text-align:center}
+.mlist summary::-webkit-details-marker{display:none} .mlist summary:hover{background:var(--surface-2)}
+.mlist summary .sc,.mlist details[open] summary .so{display:none} .mlist details[open] summary .sc{display:inline}
 /* about */
-.about{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .card .bd{padding:22px 24px}
 .card p{margin:0 0 12px}
+.card h3{margin:0;font-size:18px;letter-spacing:-.02em;font-weight:600}
+.card .cap{margin:2px 0 0;font-size:13.5px;color:var(--muted)}
+.card h3+.list2,.card .cap+.list2{margin-top:12px}
+.me{display:grid;grid-template-columns:200px minmax(0,1fr);gap:40px;align-items:center;padding:26px 36px 26px 26px}
+.me-ph{align-self:stretch;display:flex;align-items:flex-end;justify-content:center;padding-top:20px;overflow:hidden;border:1px solid var(--line);border-radius:14px;
+  background:radial-gradient(60% 55% at 50% 52%,color-mix(in srgb,var(--acc) 22%,transparent),transparent 75%),var(--surface-2);
+  background-image:radial-gradient(60% 55% at 50% 52%,color-mix(in srgb,var(--acc) 22%,transparent),transparent 75%),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:auto,12px 12px,12px 12px}
+.me-ph img{display:block;width:74%;height:auto}
+.me-tx p{font-size:17px;line-height:1.65;max-width:56ch}
+.me-tx .quote{margin:20px 0 0!important;max-width:none}
+.abt{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;margin-top:14px;align-items:start}
+.stack{display:grid;gap:14px}
 .quote{font:italic 400 clamp(22px,2.2vw,28px)/1.25 var(--serif);letter-spacing:-.01em;margin:18px 0 6px!important}
 /* page loader: the old site's infinity loop, shown briefly on first load */
 .loader{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-content:center;justify-items:center;gap:14px;transition:opacity .45s,visibility .45s}
@@ -185,6 +212,8 @@ section{padding:88px 0 0} section.first{padding-top:0}
 .list2 a,.list2 button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:1fr auto;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:14.5px}
 .list2 a span,.list2 button span{color:var(--muted);font:400 12px var(--mono);text-align:right}
 .list2 a:hover b,.list2 button:hover b{color:var(--acc)}
+.list2 .row{box-sizing:border-box;width:100%;display:grid;grid-template-columns:1fr auto;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:14.5px}
+.list2 .row span{color:var(--muted);font:400 12px var(--mono);text-align:right}
 .list2 b{font-weight:500}
 .list2 .lbl{font:500 12px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:0 0 4px}
 footer{margin-top:104px;border-top:1px solid var(--line);background:var(--surface)}
@@ -251,7 +280,7 @@ article.lr{max-width:780px;margin:0 auto;padding:36px 24px 80px}
   .list{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;border-right:0;border-bottom:1px solid var(--line);scrollbar-width:thin}
   .list button{flex:0 0 74%;scroll-snap-align:start;border-bottom:0;border-right:1px solid var(--line)}
   .list button[aria-selected="true"]::before{top:auto;right:0;height:3px;width:auto}
-  .about{grid-template-columns:1fr} .sk-wrap{grid-template-columns:1fr}
+  .abt{grid-template-columns:1fr} .sk-wrap{grid-template-columns:1fr}
 }
 @media (max-width:640px){
   .wrap{padding:0 16px}
@@ -263,6 +292,9 @@ article.lr{max-width:780px;margin:0 auto;padding:36px 24px 80px}
   .log .msg small{display:block;margin:2px 0 0}
   .log .bd{padding-left:24px}
   .gsub{display:none}
+  .list2 a,.list2 .row{grid-template-columns:1fr;gap:3px} .list2 a span,.list2 .row span{text-align:left}
+  .me{grid-template-columns:1fr;gap:20px;padding:20px} .me-ph{max-width:190px;justify-self:center}
+  .mrow{grid-template-columns:1fr;padding:14px 16px} .mrow .mm{text-align:left;display:flex;flex-wrap:wrap;gap:2px 14px}
   .heat-card{padding:8px 8px 12px} .heat{border-spacing:3px} .heat thead th:first-child{width:34%} .heat thead th{font-size:8.5px;letter-spacing:0} .heat th small{font-size:9px}
   .heat td.n{padding-right:4px} .heat td.n button{font-size:13px;flex-direction:column;gap:1px} .heat td.c{min-width:0;height:26px}
   section{padding-top:68px}
