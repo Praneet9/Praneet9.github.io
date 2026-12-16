@@ -58,7 +58,7 @@ ${FONTS}
   <h4>How it works</h4><ol class="steps">${p.flow.map(s => `<li>${s}</li>`).join('')}</ol>
   <h4>What I did</h4><ul class="did">${p.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
   <div class="ptags">${p.stack.map(s => `<span>${s}</span>`).join('')}</div>
-  ${p.link ? `<p style="margin-top:22px"><a class="cs-btn" href="${p.link}">Code on GitHub ↗</a></p>` : ''}
+  ${p.link || p.extra ? `<p style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">${[p.link && ['Code on GitHub ↗', p.link], ...(p.extra || [])].filter(Boolean).map(([l, u]) => `<a class="cs-btn" href="${u}">${l}</a>`).join('')}</p>` : ''}
   <nav class="next" aria-label="More cases"><a href="/work/${prev.id}/"><small>← Previous</small><b>${prev.title}</b></a><a href="/work/${next.id}/"><small>Next →</small><b>${next.title}</b></a></nav>
 </article></main>
 <footer id="contact"><div class="wrap">

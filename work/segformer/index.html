@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Labelling drone photos pixel by pixel · Praneet Bomma</title>
+<meta name="description" content="Labels every pixel of an aerial drone photo, and anyone can try it in the browser.">
+<link rel="canonical" href="https://www.praneet.me/work/segformer/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.praneet.me/work/segformer/">
+<meta property="og:title" content="Labelling drone photos pixel by pixel">
+<meta property="og:description" content="Labels every pixel of an aerial drone photo, and anyone can try it in the browser.">
+<meta property="og:image" content="https://www.praneet.me/work/segformer/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<script>(function(){try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="/" aria-label="Praneet Bomma, home"><img src="/assets/avatar-headphones.png" alt="" width="24" height="32">praneet9</a>
+  <nav aria-label="Sections"><a href="/#caps">What I do</a><a href="/#work">Projects</a><a href="/#experience">Experience</a><a href="/#skills">Skills</a><a href="/#about">About</a><a href="/#contact">Contact</a></nav>
+  <button class="sw" id="theme" aria-label="Switch between light and dark theme">
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+  <a class="btn" href="/Praneet.pdf">Résumé</a>
+</div></header>
+<main id="main"><article class="lr">
+  <div class="top"><a href="/#work">← All projects</a><span>Case 08 of 9</span></div>
+  <div class="kick">Open source · 2022 · Built</div><h1>Labelling drone photos pixel by pixel</h1><p class="stand">Labels every pixel of an aerial drone photo, and anyone can try it in the browser.</p>
+  <figure style="margin:0"><div class="fig"><svg viewBox="0 0 320 200" class="viz" aria-hidden="true" preserveAspectRatio="xMidYMid meet"><defs><clipPath id="seg8"><rect x="10" y="10" width="0" height="160"><animate attributeName="width" values="0;300;300;0;0" keyTimes="0;.45;.55;.95;1" dur="8s" repeatCount="indefinite"/></rect></clipPath></defs>
+      <rect x="10" y="10" width="300" height="160" rx="3" class="v-tile"/>
+      <rect x="10" y="10" width="300" height="160" class="v-fig" opacity="0.12"/>
+      <rect x="10" y="100" width="300" height="18" class="v-fig" opacity="0.32"/><rect x="150" y="10" width="16" height="160" class="v-fig" opacity="0.32"/>
+      <rect x="22" y="20" width="50" height="36" class="v-fig" opacity="0.55"/><rect x="84" y="24" width="44" height="30" class="v-fig" opacity="0.55"/><rect x="178" y="20" width="56" height="40" class="v-fig" opacity="0.55"/><rect x="246" y="26" width="50" height="32" class="v-fig" opacity="0.55"/><rect x="24" y="128" width="46" height="30" class="v-fig" opacity="0.55"/><rect x="86" y="126" width="40" height="34" class="v-fig" opacity="0.55"/><rect x="180" y="128" width="48" height="32" class="v-fig" opacity="0.55"/><rect x="244" y="124" width="54" height="38" class="v-fig" opacity="0.55"/>
+      <circle cx="78" cy="74" r="8" class="v-fig" opacity="0.75"/><circle cx="134" cy="70" r="7" class="v-fig" opacity="0.75"/><circle cx="96" cy="84" r="6" class="v-fig" opacity="0.75"/><circle cx="204" cy="76" r="9" class="v-fig" opacity="0.75"/><circle cx="222" cy="84" r="6" class="v-fig" opacity="0.75"/><circle cx="292" cy="74" r="8" class="v-fig" opacity="0.75"/><circle cx="62" cy="86" r="6" class="v-fig" opacity="0.75"/>
+      <rect x="40" y="104" width="11" height="6" rx="1.5" class="v-fig" opacity="0.95"/><rect x="222" y="110" width="11" height="6" rx="1.5" class="v-fig" opacity="0.95"/><rect x="154" y="38" width="6" height="11" rx="1.5" class="v-fig" opacity="0.95"/><rect x="270" y="104" width="11" height="6" rx="1.5" class="v-fig" opacity="0.95"/>
+      <line x1="22" y1="38" x2="72" y2="38" class="v-line" style="stroke-opacity:.35"/><line x1="84" y1="39" x2="128" y2="39" class="v-line" style="stroke-opacity:.35"/><line x1="178" y1="40" x2="234" y2="40" class="v-line" style="stroke-opacity:.35"/><line x1="246" y1="42" x2="296" y2="42" class="v-line" style="stroke-opacity:.35"/><line x1="24" y1="143" x2="70" y2="143" class="v-line" style="stroke-opacity:.35"/><line x1="86" y1="143" x2="126" y2="143" class="v-line" style="stroke-opacity:.35"/><line x1="180" y1="144" x2="228" y2="144" class="v-line" style="stroke-opacity:.35"/><line x1="244" y1="143" x2="298" y2="143" class="v-line" style="stroke-opacity:.35"/>
+      <g clip-path="url(#seg8)"><rect x="10" y="10" width="300" height="160" class="v-okbg" opacity="0.28"/>
+      <rect x="10" y="100" width="300" height="18" class="v-fig" opacity="0.45"/><rect x="150" y="10" width="16" height="160" class="v-fig" opacity="0.45"/>
+      <rect x="22" y="20" width="50" height="36" class="v-acc" opacity="0.85"/><rect x="84" y="24" width="44" height="30" class="v-acc" opacity="0.85"/><rect x="178" y="20" width="56" height="40" class="v-acc" opacity="0.85"/><rect x="246" y="26" width="50" height="32" class="v-acc" opacity="0.85"/><rect x="24" y="128" width="46" height="30" class="v-acc" opacity="0.85"/><rect x="86" y="126" width="40" height="34" class="v-acc" opacity="0.85"/><rect x="180" y="128" width="48" height="32" class="v-acc" opacity="0.85"/><rect x="244" y="124" width="54" height="38" class="v-acc" opacity="0.85"/>
+      <circle cx="78" cy="74" r="8" class="v-okbg" opacity="0.9"/><circle cx="134" cy="70" r="7" class="v-okbg" opacity="0.9"/><circle cx="96" cy="84" r="6" class="v-okbg" opacity="0.9"/><circle cx="204" cy="76" r="9" class="v-okbg" opacity="0.9"/><circle cx="222" cy="84" r="6" class="v-okbg" opacity="0.9"/><circle cx="292" cy="74" r="8" class="v-okbg" opacity="0.9"/><circle cx="62" cy="86" r="6" class="v-okbg" opacity="0.9"/>
+      <rect x="40" y="104" width="11" height="6" rx="1.5" class="v-warnbg" opacity="1"/><rect x="222" y="110" width="11" height="6" rx="1.5" class="v-warnbg" opacity="1"/><rect x="154" y="38" width="6" height="11" rx="1.5" class="v-warnbg" opacity="1"/><rect x="270" y="104" width="11" height="6" rx="1.5" class="v-warnbg" opacity="1"/></g>
+      <line x1="10" y1="10" x2="10" y2="170" class="v-box" style="stroke-width:2"><animate attributeName="x1" values="10;310;310;10;10" keyTimes="0;.45;.55;.95;1" dur="8s" repeatCount="indefinite"/><animate attributeName="x2" values="10;310;310;10;10" keyTimes="0;.45;.55;.95;1" dur="8s" repeatCount="indefinite"/></line>
+      <rect x="14" y="14" width="28.4" height="8" rx="1.5" class="v-accbg"/><text x="16.5" y="20" class="v-tagi">LABELS</text><rect x="276" y="14" width="30" height="8" rx="1.5" class="v-tagbg"/><text x="278.5" y="20" class="v-tagt">PHOTO</text><rect x="12" y="181" width="8" height="8" rx="1.5" class="v-acc" opacity="0.85"/><text x="24" y="188" class="v-lab">BUILDING</text><rect x="82" y="181" width="8" height="8" rx="1.5" class="v-fig" opacity="0.45"/><text x="94" y="188" class="v-lab">ROAD</text><rect x="132" y="181" width="8" height="8" rx="1.5" class="v-okbg" opacity="0.9"/><text x="144" y="188" class="v-lab">TREE</text><rect x="182" y="181" width="8" height="8" rx="1.5" class="v-okbg" opacity="0.28"/><text x="194" y="188" class="v-lab">GRASS</text><rect x="240" y="181" width="8" height="8" rx="1.5" class="v-warnbg" opacity="1"/><text x="252" y="188" class="v-lab">CAR</text></svg></div><figcaption>Illustration: Drone photo → Crops + augmentation → SegFormer (transformer) → A class for every pixel → Live demo.</figcaption></figure>
+  <p>SegFormer is a transformer model for semantic segmentation: it gives every pixel in an image a class, such as building, road or tree. I trained it on a public dataset of aerial photos taken by drones, then published the model and a live demo on the Deep Learning Analytics HuggingFace account and wrote up the training on Medium.</p>
+  <div class="stats"><div><b>Live</b><span>demo on HuggingFace Spaces, where you can upload your own photo</span></div><div><b>121</b><span>claps on the Medium article about how I trained it</span></div></div>
+  <h4>How it works</h4><ol class="steps"><li>Drone photo</li><li>Crops + augmentation</li><li>SegFormer (transformer)</li><li>A class for every pixel</li><li>Live demo</li></ol>
+  <h4>What I did</h4><ul class="did"><li>Trained SegFormer, a transformer for semantic segmentation, on aerial drone photos.</li><li>Wrote the data preparation, including crop-based data augmentation.</li><li>Published the trained model on the HuggingFace Model Hub, with a live demo app on HuggingFace Spaces where you can try it on your own image.</li><li>Wrote an article on the training for Geek Culture on Medium. The code is open source, with 22 stars on GitHub.</li></ul>
+  <div class="ptags"><span>PyTorch</span><span>HuggingFace</span><span>SegFormer</span><span>Python</span></div>
+  <p style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><a class="cs-btn" href="https://github.com/Praneet9/SegFormer_Segmentation">Code on GitHub ↗</a><a class="cs-btn" href="https://huggingface.co/spaces/deep-learning-analytics/segformer_semantic_segmentation">Live demo ↗</a><a class="cs-btn" href="https://medium.com/geekculture/semantic-segmentation-with-segformer-2501543d2be4">Article ↗</a></p>
+  <nav class="next" aria-label="More cases"><a href="/work/mafat/"><small>← Previous</small><b>Radar challenge: human or animal?</b></a><a href="/work/relie/"><small>Next →</small><b>Invoice fields from a Google paper (ReLIE)</b></a></nav>
+</article></main>
+<footer id="contact"><div class="wrap">
+  <div><h2>Get in touch</h2><p>Have a model that needs to leave the notebook? Email is the fastest way to reach me.</p></div>
+  <div style="display:grid;gap:12px;justify-items:start"><a class="btn" href="mailto:praneetbomma@gmail.com">praneetbomma@gmail.com</a>
+    <div class="links"><a href="https://github.com/Praneet9">GitHub</a><a href="https://linkedin.com/in/praneet9">LinkedIn</a><a href="/Praneet.pdf">Résumé (PDF)</a></div>
+    <p class="m muted updated">Last updated <time id="updated"></time></p></div>
+</div></footer>
+<script>
+document.getElementById('theme').onclick = function () { var d = (document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
+  var t = d ? 'light' : 'dark'; document.documentElement.dataset.theme = t; try { localStorage.setItem('theme', t) } catch (e) {} };
+// last updated: GitHub Pages sends the deploy time as Last-Modified, so this follows every push
+(function () { var d = new Date(document.lastModified), t = document.getElementById('updated'); if (isNaN(d)) return t.parentNode.remove();
+  t.dateTime = d.toISOString().slice(0, 10); t.textContent = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); })();
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('svg.viz').forEach(function (s) { s.pauseAnimations() });
+</script>
+</body>
+</html>

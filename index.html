@@ -132,9 +132,10 @@ function inspect(id) {
   const p = PL[id];
   $$('.node').forEach(n => n.setAttribute('aria-selected', n.dataset.pillar === id));
   $('#insp').setAttribute('aria-labelledby', 'tab-' + id);
-  const teams = new Set(p.proof.map(([i]) => byId[i].org)).size;
+  const own = o => o === 'Competition' || o === 'Open source', ids = [...new Set(p.proof.map(([i]) => i))];
+  const cos = new Set(ids.map(i => byId[i].org).filter(o => !own(o))).size, mine = ids.some(i => own(byId[i].org));
   $('#insp').innerHTML = `<div class="art">${pillarViz(id)}</div><div class="body">
-    <h3>${p.title}</h3><p class="lead">${p.line} Proof from ${p.proof.length} projects at ${teams} teams:</p>
+    <h3>${p.title}</h3><p class="lead">${p.line} Proof from ${ids.length} projects at ${cos} companies${mine ? ' and in my own work' : ''}:</p>
     <div class="ev">${p.proof.map(([pid, t], k) => `<a href="work/${pid}/" ${id === 'perf' && k === 1 ? 'data-shot="2"' : ''}><span class="org">${byId[pid].org} · ${byId[pid].domain}</span><b>${t}</b><span class="go">→</span></a>`).join('')}</div></div>`;
   calmViz($('#insp'));
 }
@@ -185,10 +186,11 @@ $('#heat').onclick = e => { const b = e.target.closest('[data-skill]'); if (!b) 
 applyFilter();
 
 
-// ---- more projects: six rows, the rest behind a toggle
+// ---- more projects: compact rows, with a toggle when the list gets long
 const mrow = m => { const inner = `<div><b>${m.t}</b><p>${m.d}</p></div><div class="mm"><span>${[m.k, m.y].filter(Boolean).join(' · ')}</span>${m.s ? `<span>${m.s} stars on GitHub</span>` : ''}${m.u ? `<span class="go">${m.ul} ↗</span>` : ''}</div>`;
   return m.u ? `<a class="mrow" href="${m.u}">${inner}</a>` : `<div class="mrow">${inner}</div>`; };
-$('#mlist').innerHTML = MORE.slice(0, 6).map(mrow).join('') + `<details><summary><span class="so">Show ${MORE.length - 6} more projects</span><span class="sc">Show fewer</span></summary>${MORE.slice(6).map(mrow).join('')}</details>`;
+const cut = MORE.length > 8 ? 6 : MORE.length; // a toggle only pays off for more than two hidden rows
+$('#mlist').innerHTML = MORE.slice(0, cut).map(mrow).join('') + (MORE.length > cut ? `<details><summary><span class="so">Show ${MORE.length - cut} more projects</span><span class="sc">Show fewer</span></summary>${MORE.slice(cut).map(mrow).join('')}</details>` : '');
 
 // ---- experience log
 $('#logs').innerHTML = ROLES.map((r, i) => `<details ${i === 0 ? 'open' : ''}><summary><span class="g">▸</span><span class="msg">${r.org}<small>${r.title}</small></span><span class="when">${r.when}</span></summary>

@@ -106,7 +106,37 @@ const PROJECTS = [
       "Used an ensemble that picks the better score of two strong models. Also explored transformers to lift the score."
     ],
     flow: ["Radar segment", "CRNN", "Focal Loss", "Ensemble", "Human / animal"],
-    stack: ["PyTorch", "CRNN", "LSTM", "Focal Loss"], link: "https://github.com/Praneet9/mafat-radar-challenge-seekers" }
+    stack: ["PyTorch", "CRNN", "LSTM", "Focal Loss"], link: "https://github.com/Praneet9/mafat-radar-challenge-seekers" },
+  { id: "segformer", lead: "Built", caps: ["perception"], domain: "Aerial imagery", type: "segment", org: "Open source", year: "2022",
+    title: "Labelling drone photos pixel by pixel",
+    hook: "Labels every pixel of an aerial drone photo, and anyone can try it in the browser.",
+    metric: "Live", metricLabel: "demo on HuggingFace Spaces, where you can upload your own photo",
+    metric2: "121", metric2Label: "claps on the Medium article about how I trained it",
+    summary: "SegFormer is a transformer model for semantic segmentation: it gives every pixel in an image a class, such as building, road or tree. I trained it on a public dataset of aerial photos taken by drones, then published the model and a live demo on the Deep Learning Analytics HuggingFace account and wrote up the training on Medium.",
+    bullets: [
+      "Trained SegFormer, a transformer for semantic segmentation, on aerial drone photos.",
+      "Wrote the data preparation, including crop-based data augmentation.",
+      "Published the trained model on the HuggingFace Model Hub, with a live demo app on HuggingFace Spaces where you can try it on your own image.",
+      "Wrote an article on the training for Geek Culture on Medium. The code is open source, with 22 stars on GitHub."
+    ],
+    flow: ["Drone photo", "Crops + augmentation", "SegFormer (transformer)", "A class for every pixel", "Live demo"],
+    stack: ["PyTorch", "HuggingFace", "SegFormer", "Python"], link: "https://github.com/Praneet9/SegFormer_Segmentation",
+    extra: [["Live demo ↗", "https://huggingface.co/spaces/deep-learning-analytics/segformer_semantic_segmentation"], ["Article ↗", "https://medium.com/geekculture/semantic-segmentation-with-segformer-2501543d2be4"]] },
+  { id: "relie", lead: "Built", caps: ["research", "perception"], domain: "Documents", type: "relie", org: "Open source", year: "2020",
+    title: "Invoice fields from a Google paper (ReLIE)",
+    hook: "My open-source version of Google Research's ReLIE paper. It finds the invoice number, date and total on a scanned form.",
+    metric: "98", metricLabel: "stars on GitHub, my most-starred repository",
+    summary: "ReLIE (Representation Learning for Information Extraction) is a Google Research paper on reading form-like documents. OCR finds every word on the page. Then, for each field, the model scores every word that could be the answer, such as every date, by looking at the words around it, and picks the best one. The paper leaves parts of the method out, so I filled those gaps myself.",
+    bullets: [
+      "Built the scoring network from the paper from scratch in PyTorch, and filled in the parts the paper leaves out.",
+      "Labelled my own invoices (invoice number, date and total) with labelImg, and trained on them together with a public dataset.",
+      "Used Tesseract 4 OCR (optical character recognition) with its LSTM model to find the words and their positions.",
+      "Used Focal Loss for the imbalance: on each page only a few words are the right answer and most are not.",
+      "Released it as open source. It is my most-starred repository, with 98 stars on GitHub."
+    ],
+    flow: ["Scanned invoice", "Tesseract OCR", "Candidate words", "Neighbour words", "Scoring network", "Number, date, total"],
+    stack: ["PyTorch", "Tesseract", "labelImg", "Focal Loss"], link: "https://github.com/Praneet9/Representation-Learning-for-Information-Extraction",
+    extra: [["The paper ↗", "https://research.google/pubs/pub49122/"]] }
 ];
 
 // Capability pillars: layer 1. Each has a proof metric and evidence across companies and domains.
@@ -115,7 +145,7 @@ const PILLARS = [
     line: "Turns camera and sensor data into where things are, in 3D.",
     metric: "2.4 → 1.2 m", metricLabel: "Multi-camera tracking: average error in each person's position, down from 2.44 m to 1.16 m",
     proof: [["track", "Calibrated cameras and projected people into 3D space"], ["rt", "Built 3D pose from several camera views"],
-      ["nav", "Built obstacle maps from LiDAR for a self-driving truck"], ["sim", "Tested 3D scene rebuilding from drone footage"], ["docs", "Found tables in scanned invoices (accuracy 70% → 90%+)"]] },
+      ["nav", "Built obstacle maps from LiDAR for a self-driving truck"], ["sim", "Tested 3D scene rebuilding from drone footage"], ["docs", "Found tables in scanned invoices (accuracy 70% → 90%+)"], ["segformer", "Trained a transformer to label every pixel of drone photos"]] },
   { id: "perf", n: "02", title: "Speed and scale", short: "Speed",
     line: "Makes AI models run in real time, on big servers and on small devices.",
     metric: "5×", metricLabel: "Robot truck: LiDAR obstacle maps went from 4 to 20 updates per second",
@@ -125,7 +155,7 @@ const PILLARS = [
     line: "Reads the paper, builds the model, and puts it in front of users.",
     metric: "2×", metricLabel: "Tracker built from a research paper: double the old tracking scores, shipped in 16 pull requests",
     proof: [["track", "Turned the SUSHI paper into a production tracker"], ["track", "Set up automatic evaluation and tuning runs"],
-      ["nav", "Designed a path planner that works without GPS"], ["mafat", "Built a radar classifier from scratch (23rd in the world)"]] }
+      ["nav", "Designed a path planner that works without GPS"], ["mafat", "Built a radar classifier from scratch (23rd in the world)"], ["relie", "Turned Google's ReLIE paper into open-source code"]] }
 ];
 const CAP_LABEL = Object.fromEntries(PILLARS.map(p => [p.id, p.short]));
 
@@ -224,10 +254,10 @@ const HEAT = {
 
 // Which projects used each skill (from the resume). Used to link skills to projects.
 const SKILL_PROJECTS = {
-  "Multi-object tracking": ["track", "hrms"], "Detection / segmentation": ["rt", "hrms", "nav", "docs"], "Pose & multi-view geometry": ["rt", "track"], "Camera calibration": ["track", "rt"],
+  "Multi-object tracking": ["track", "hrms"], "Detection / segmentation": ["rt", "hrms", "nav", "docs", "segformer"], "Pose & multi-view geometry": ["rt", "track"], "Camera calibration": ["track", "rt"],
   "CUDA": ["rt"], "TensorRT / Triton": ["rt", "hrms"], "DeepStream / GStreamer": ["track", "rt", "hrms"], "LibTorch / ONNX": ["track", "rt"],
-  "PyTorch": ["track", "rt", "mafat"], "GNNs": ["track"], "LLMs & RAG": ["sim"], "GANs / AutoEncoders": ["rt"],
-  "C++": ["track", "rt", "nav", "sim"], "Python": ["track", "rt", "sim", "docs", "mafat"], "ROS": ["nav"], "Docker / K8s / Argo": ["track", "sim", "hrms"]
+  "PyTorch": ["track", "rt", "mafat", "relie", "segformer"], "GNNs": ["track"], "LLMs & RAG": ["sim"], "GANs / AutoEncoders": ["rt"],
+  "C++": ["track", "rt", "nav", "sim"], "Python": ["track", "rt", "sim", "docs", "mafat", "relie", "segformer"], "ROS": ["nav"], "Docker / K8s / Argo": ["track", "sim", "hrms"]
 };
 // =============================================================================
 
@@ -241,36 +271,20 @@ const TOOLKIT = [
 
 // More projects: shown as a compact list under Projects. u = link, ul = its label, s = GitHub stars (checked 16 Dec 2026)
 const MORE = [
-  { t: "Invoice field extraction (ReLIE)", k: "Research paper", y: "2020", s: 98, u: "https://github.com/Praneet9/Representation-Learning-for-Information-Extraction", ul: "GitHub",
-    d: "My PyTorch version of a Google Research paper that finds fields such as invoice number, date and total in form-like documents. I built the network from the paper, filled the gaps it leaves out, and used Focal Loss for the class imbalance. I trained it on my own labelled invoices plus a public dataset." },
   { t: "Docify: reading Indian ID cards", k: "App", y: "2019", s: 35, u: "https://github.com/Praneet9/Docify", ul: "GitHub",
     d: "A web service that reads the details from a photo of an Indian ID card (Aadhaar, PAN or driving licence) and returns them as JSON. It finds the text with a text detection model (CTPN) and reads it with Tesseract OCR (optical character recognition)." },
   { t: "Explaining cancer cell classifiers", k: "MSc dissertation", y: "2023",
     d: "I compared GradCAM, layer-wise relevance propagation, saliency maps and visual attention, which show which parts of a cell image a model used. I scored them by deleting or adding the highlighted parts and watching the model's confidence, and wrote the scoring code from scratch." },
-  { t: "Labelling drone photos pixel by pixel", k: "Computer vision", y: "2022", s: 22, u: "https://github.com/Praneet9/SegFormer_Segmentation", ul: "GitHub",
-    d: "SegFormer, a transformer model, trained for semantic segmentation (labelling every pixel) of aerial photos taken by drones. The model and a live demo are on HuggingFace, and I wrote an article about it." },
   { t: "Travel mode from GPS traces", k: "Research paper", y: "2023", u: "https://www.sciencedirect.com/science/article/pii/S0968090X22003709", ul: "The paper",
     d: "My version of the paper Trajectory-as-a-Sequence, which tells whether a trip was on foot, by bike, by car or by taxi. I cleaned a 5 GB dataset in five steps (pandas vectorisation and multiprocessing), built features from the GPS points, and trained a sequence model (convolutional encoder, bidirectional LSTM decoder) from scratch." },
   { t: "Open-source ventilator software", k: "Open source", u: "https://github.com/pez-globo/pufferfish-software", ul: "GitHub",
     d: "Software for Pufferfish, an open-source ICU ventilator designed to be cheap and quick to build. I automated its install on Raspberry Pi with PhD researchers from Stanford University and the University of Utah, wrote system services for each software part, and added security and failure handling." },
   { t: "Visualising what an LSTM learns", k: "Deep learning", y: "2019", s: 24, u: "https://github.com/Praneet9/Visualising-LSTM-Activations", ul: "GitHub",
     d: "Shows what single cells of a text-generating LSTM (a recurrent neural network) respond to, as colour maps over the text. I wrote it up on Medium." },
-  { t: "Faster updates for an ad detection system", k: "Work", y: "2019",
-    d: "At Vidgyor Media Technologies I added a tool for adding and testing new ad patterns on live or saved streams. Adding, testing and releasing a pattern went from 2 days to 5 minutes." },
   { t: "Skin disease check on Telegram", k: "Hackathon", y: "2019", s: 16, u: "https://github.com/Praneet9/Skin_Disease", ul: "GitHub",
     d: "Built in 24 hours at the Unscript 2k19 hackathon. You send a photo of your skin to a Telegram bot, and it names the likely skin disease or says the skin looks healthy." },
-  { t: "Spotting weapons in images", k: "Computer vision", y: "2019", s: 12, u: "https://github.com/Praneet9/Weapon_Detection", ul: "GitHub",
-    d: "A first model for spotting guns in images, built on Tiny YOLOv2 (a small object detector). I also exported it to TensorFlow Lite and other formats." },
-  { t: "Smart Editor", k: "App", y: "2017", s: 10, u: "https://github.com/Praneet9/Smart_Editor", ul: "GitHub",
-    d: "A web app that turns a photo of a handwritten form into a digital one. You upload the blank form once, then upload filled copies and get the text back." },
   { t: "Tomato plant disorder detection", k: "Research", y: "2018", u: "https://github.com/Praneet9/Plant_Monitor", ul: "GitHub",
-    d: "Predicts disorders in tomato plants from leaf photos and from IoT sensor readings, using two separate models. The paper was published at the Asia-Pacific Federation for Information Technology in Agriculture (AFITA) conference at IIT Bombay." },
-  { t: "Voices of Mumbai", k: "App", y: "2018", u: "https://github.com/Praneet9/Voices_of_Mumbai", ul: "GitHub",
-    d: "A Telegram bot for reporting potholes. You send a photo and your location, the complaint is filed, and a model rates how bad the pothole is so the admin can choose what to fix first." },
-  { t: "E-CheckIn", k: "App", y: "2017", u: "https://github.com/Praneet9/ECheckIn", ul: "GitHub",
-    d: "An Android app that checks in registered guests with the QR code sent after they register. I built it for the ERR_404 state-level hackathon to avoid long queues." },
-  { t: "Learning CUDA in public", k: "Learning", y: "2025", u: "https://github.com/Praneet9/GPUProgramming", ul: "GitHub",
-    d: "A daily log of CUDA exercises that follows the book Programming Massively Parallel Processors: matrix multiply (including a tiled version with shared memory), transpose, grayscale and blur." }
+    d: "Predicts disorders in tomato plants from leaf photos and from IoT sensor readings, using two separate models. The paper was published at the Asia-Pacific Federation for Information Technology in Agriculture (AFITA) conference at IIT Bombay." }
 ];
 
 const HONOURS = [
@@ -426,6 +440,49 @@ function viz(type, seed = 1) {
       o.push(`<text x="194" y="${y + 6}" class="v-lab" style="font-size:5.5px">${k}</text><rect x="194" y="${y + 9}" width="112" height="13" rx="2" class="v-tagbg"/>
         <text x="198" y="${y + 18}" class="v-txt">${v}<animate attributeName="opacity" values="0;1;0" keyTimes="0;${(.1 + i * .14).toFixed(2)};.92" dur="5s" calcMode="discrete" repeatCount="indefinite"/></text>`); });
     o.push(`<text x="194" y="184" class="v-lab" style="font-size:6.5px">ACCURACY 70% → 90%+</text>`);
+  } else if (type === "segment") {
+    // a drone photo, and its pixel labels sweeping across it: buildings, roads, trees, grass, cars
+    const cid = `seg${seed}`, kt = 'keyTimes="0;.45;.55;.95;1" dur="8s" repeatCount="indefinite"';
+    const roofs = [[22, 20, 50, 36], [84, 24, 44, 30], [178, 20, 56, 40], [246, 26, 50, 32], [24, 128, 46, 30], [86, 126, 40, 34], [180, 128, 48, 32], [244, 124, 54, 38]];
+    const trees = [[78, 74, 8], [134, 70, 7], [96, 84, 6], [204, 76, 9], [222, 84, 6], [292, 74, 8], [62, 86, 6]];
+    const cars = [[40, 104, 11, 6], [222, 110, 11, 6], [154, 38, 6, 11], [270, 104, 11, 6]];
+    const layer = (grass, road, roof, tree, car) => `<rect x="10" y="10" width="300" height="160" class="${grass[0]}" opacity="${grass[1]}"/>
+      <rect x="10" y="100" width="300" height="18" class="${road[0]}" opacity="${road[1]}"/><rect x="150" y="10" width="16" height="160" class="${road[0]}" opacity="${road[1]}"/>
+      ${roofs.map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" class="${roof[0]}" opacity="${roof[1]}"/>`).join("")}
+      ${trees.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" class="${tree[0]}" opacity="${tree[1]}"/>`).join("")}
+      ${cars.map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1.5" class="${car[0]}" opacity="${car[1]}"/>`).join("")}`;
+    o.push(`<defs><clipPath id="${cid}"><rect x="10" y="10" width="0" height="160"><animate attributeName="width" values="0;300;300;0;0" ${kt}/></rect></clipPath></defs>
+      <rect x="10" y="10" width="300" height="160" rx="3" class="v-tile"/>
+      ${layer(["v-fig", .12], ["v-fig", .32], ["v-fig", .55], ["v-fig", .75], ["v-fig", .95])}
+      ${roofs.map(([x, y, w, h]) => `<line x1="${x}" y1="${y + h / 2}" x2="${x + w}" y2="${y + h / 2}" class="v-line" style="stroke-opacity:.35"/>`).join("")}
+      <g clip-path="url(#${cid})">${layer(["v-okbg", .28], ["v-fig", .45], ["v-acc", .85], ["v-okbg", .9], ["v-warnbg", 1])}</g>
+      <line x1="10" y1="10" x2="10" y2="170" class="v-box" style="stroke-width:2"><animate attributeName="x1" values="10;310;310;10;10" ${kt}/><animate attributeName="x2" values="10;310;310;10;10" ${kt}/></line>
+      ${tag(14, 14, "LABELS", "v-accbg", "v-tagi")}<rect x="276" y="14" width="30" height="8" rx="1.5" class="v-tagbg"/><text x="278.5" y="20" class="v-tagt">PHOTO</text>`);
+    [["BUILDING", "v-acc", .85, 12], ["ROAD", "v-fig", .45, 82], ["TREE", "v-okbg", .9, 132], ["GRASS", "v-okbg", .28, 182], ["CAR", "v-warnbg", 1, 240]].forEach(([n, c, op, x]) =>
+      o.push(`<rect x="${x}" y="181" width="8" height="8" rx="1.5" class="${c}" opacity="${op}"/><text x="${x + 12}" y="188" class="v-lab">${n}</text>`));
+  } else if (type === "relie") {
+    // ReLIE: OCR finds every word; each candidate date is scored from the words around it, and the best one wins
+    const dur = 'dur="6s" repeatCount="indefinite"';
+    o.push(`<rect x="10" y="10" width="170" height="182" rx="3" class="v-tile"/><rect x="18" y="18" width="24" height="12" rx="2" class="v-ghost"/>
+      <text x="172" y="26" text-anchor="end" class="v-txt" style="font-weight:600;font-size:8px">INVOICE</text>
+      <text x="104" y="40" class="v-txt">Date</text><text x="134" y="40" class="v-txt">12/03/2021</text>
+      <text x="104" y="52" class="v-txt">No.</text><text x="134" y="52" class="v-txt">0042</text>`);
+    for (let r = 0; r < 6; r++) { let x = 18; while (x < 166) { const w = 8 + rnd() * 22; if (x + w > 172) break; o.push(`<rect x="${x.toFixed(1)}" y="${66 + r * 11}" width="${w.toFixed(1)}" height="4" rx="1" class="v-fig" opacity=".28"/>`); x += w + 5; } }
+    o.push(`<text x="18" y="144" class="v-txt">Due</text><text x="40" y="144" class="v-txt">30/03/2021</text>
+      <text x="104" y="160" class="v-txt">Total</text><text x="134" y="160" class="v-txt" style="font-weight:600">1,240.00</text>
+      <text x="18" y="184" class="v-lab" style="font-size:5.5px">Printed 02/04/2021</text>
+      <rect x="131" y="33" width="44" height="10" class="v-box" stroke-dasharray="3 2"/><rect x="37" y="137" width="44" height="10" class="v-box" stroke-dasharray="3 2"/><rect x="44" y="178" width="35" height="9" class="v-box" stroke-dasharray="3 2"/>
+      <rect x="131" y="33" width="44" height="10" class="v-box" style="stroke-width:2.2" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.32;.36;.9;.95" ${dur} calcMode="discrete"/></rect>
+      ${[[101, 33, 20, 10], [101, 45, 16, 10], [132, 45, 19, 10], [139, 18, 35, 10]].map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" class="v-hot" style="opacity:.22"/>`).join("")}
+      ${[[131, 37, 121, 37], [131, 42, 117, 48], [146, 43, 143, 45], [160, 33, 160, 28]].map(([a, b, c, d]) => `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" class="v-edge" style="stroke-width:1;stroke-dasharray:2 2"/>`).join("")}
+      <path d="M175 38 C 184 38, 184 64, 192 64" class="v-edge" fill="none">${dash()}</path>
+      <rect x="190" y="10" width="120" height="182" rx="3" class="v-tile"/><text x="196" y="22" class="v-lab" style="font-size:6px">FIELD</text><text x="196" y="33" class="v-txt" style="font-weight:600;font-size:8px">Invoice date</text>
+      <text x="196" y="52" class="v-lab" style="font-size:6px">CANDIDATES · SCORE</text>`);
+    [["12/03/2021", 92, "v-acc"], ["30/03/2021", 38, "v-fig"], ["02/04/2021", 16, "v-fig"]].forEach(([d, w, c], i) => { const y = 60 + i * 32;
+      o.push(`<text x="196" y="${y + 6}" class="v-txt">${d}</text><rect x="196" y="${y + 11}" width="100" height="6" rx="3" class="v-tagbg"/>
+        <rect x="196" y="${y + 11}" width="0" height="6" rx="3" class="${c}"><animate attributeName="width" values="0;${w};${w};0" keyTimes="0;.3;.9;1" ${dur}/></rect>`); });
+    o.push(`<g opacity="0">${tag(266, 60, "BEST", "v-accbg", "v-tagi")}<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.32;.36;.9;.95" ${dur} calcMode="discrete"/></g>
+      <text x="196" y="166" class="v-lab" style="font-size:6px">EACH WORD SCORED FROM</text><text x="196" y="176" class="v-lab" style="font-size:6px">THE WORDS AROUND IT</text>`);
   } else if (type === "radar") {
     let d = "M10 70"; for (let x = 10; x <= 310; x += 4) d += ` L${x} ${(70 + Math.sin(x / 9) * 26 * Math.sin(x / 60) + (rnd() - .5) * 16).toFixed(1)}`;
     o.push(`<path d="${d}" class="v-edge" fill="none" stroke-dasharray="none"/>`);
